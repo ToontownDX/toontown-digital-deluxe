@@ -1,7 +1,7 @@
 from panda3d.core import ConfigVariableDouble, Point3, Vec3
 from toontown.toonbase.ToontownBattleGlobals import *
 from direct.task.Timer import *
-import math, functools
+import math
 
 from direct.directnotify import DirectNotifyGlobal
 from toontown.toon import NPCToons

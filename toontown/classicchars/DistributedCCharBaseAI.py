@@ -1,11 +1,9 @@
 """DistributedCCharBase module: contains the DistributedCCharBase class"""
 
-from otp.ai.AIBaseGlobal import *
 from direct.distributed.ClockDelta import *
 from otp.avatar import DistributedAvatarAI
 from direct.directnotify import DirectNotifyGlobal
 from toontown.toonbase import ToontownGlobals
-import functools
 
 class DistributedCCharBaseAI(DistributedAvatarAI.DistributedAvatarAI):
     """
@@ -108,23 +106,7 @@ class DistributedCCharBaseAI(DistributedAvatarAI.DistributedAvatarAI):
         self.nearbyAvatarInfoDict = {}
 
     def sortNearbyAvatars(self):
-        def nAv_compare(a, b, nAvIDict = self.nearbyAvatarInfoDict):
-            # if a has been around longer than b,
-            # a is 'greater' than b
-            # for integers, result would be (a-b)
-            # so if a < b, we return <0
-            # for timestamps, if ts1 < ts2, ts1 is older
-            # and therefore 'greater', so result is ts2 - ts1
-            tsA = nAvIDict[a]['enterTime']
-            tsB = nAvIDict[b]['enterTime']
-            if tsA == tsB:
-                return 0
-            elif tsA < tsB:
-                return -1
-            else:
-                return 1
-
-        self.nearbyAvatars.sort(key=functools.cmp_to_key(nAv_compare))
+        self.nearbyAvatars.sort(key=lambda x: self.nearbyAvatarInfoDict[x]['enterTime'])
 
     def getNearbyAvatars(self):
         return self.nearbyAvatars

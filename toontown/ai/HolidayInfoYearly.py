@@ -9,7 +9,6 @@ from toontown.ai.HolidayInfo import *
 # Python Specific Modules
 import random
 import time
-import functools
 
 class HolidayInfo_Yearly(HolidayInfo_Base):
     """
@@ -41,7 +40,7 @@ class HolidayInfo_Yearly(HolidayInfo_Base):
             self.tupleList.append((start, end))
             next(dateElemIter)
 
-        self.tupleList.sort(key = functools.cmp_to_key(cmpDates))
+        self.tupleList.sort(key=lambda dateElem: (dateElem[0], dateElem[1]))
 
     def getTime(self, date, t):
         """

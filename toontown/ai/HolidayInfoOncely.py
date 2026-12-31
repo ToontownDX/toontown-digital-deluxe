@@ -14,7 +14,6 @@ from toontown.ai.HolidayInfo import *
 import random
 import time
 import datetime
-import functools
 
 #################################################################
 # Class: HolidayInfo_Oncely
@@ -52,7 +51,7 @@ class HolidayInfo_Oncely(HolidayInfo_Base):
             self.tupleList.append((start, end))
             next(dateElemIter)
 
-        self.tupleList.sort(key = functools.cmp_to_key(cmpDates))
+        self.tupleList.sort(key=lambda dateElem: (dateElem[0], dateElem[1]))
         self.phaseDates = None
         self.curPhase = 0
         if phaseDates:
