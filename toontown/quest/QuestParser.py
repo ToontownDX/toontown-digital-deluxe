@@ -9,6 +9,7 @@ from direct.directnotify import DirectNotifyGlobal
 from direct.showbase import AppRunnerGlobal, DirectObject, PythonUtil
 from panda3d.core import ConfigVariableString, DSearchPath, Filename, Point3, Point4, StreamReader, VBase3, VBase4
 from panda3d.direct import WaitInterval
+from panda3d.otp import CFReversed, CFSpeech, CFTimeout
 from . import BlinkingArrows
 from toontown.toon import ToonHeadFrame
 from toontown.char import Char, CharDNA

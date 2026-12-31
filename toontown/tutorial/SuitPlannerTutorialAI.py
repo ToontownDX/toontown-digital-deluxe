@@ -1,9 +1,9 @@
-""" SuitPlannerTutorial module: contains the SuitPlannerTutorial class
-    which handles management of the suit you will fight during the
-    tutorial."""
+"""
+SuitPlannerTutorial module: contains the SuitPlannerTutorial class
+which handles management of the suit you will fight during the tutorial.
+"""
 
-from otp.ai.AIBaseGlobal import *
-
+from panda3d.core import Vec3
 from direct.directnotify import DirectNotifyGlobal
 from toontown.suit import DistributedTutorialSuitAI
 from . import TutorialBattleManagerAI
@@ -61,9 +61,9 @@ class SuitPlannerTutorialAI:
         return 0
 
     def requestBattle(self, zoneId, suit, toonId):
-        # 70, 20, 0 is a battle cell position that I just made up.
+        # 35, 20, -0.5 is a battle cell position that I just made up.
         self.battle = self.battleMgr.newBattle(
-            zoneId, zoneId, Vec3(35, 20, 0),
+            zoneId, zoneId, Vec3(35, 20, -0.5),
             suit, toonId,
             finishCallback=self.battleOverCallback)
         return 1

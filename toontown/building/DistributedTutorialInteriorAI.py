@@ -1,7 +1,3 @@
-from toontown.toonbase.ToontownGlobals import *
-from otp.ai.AIBaseGlobal import *
-from direct.distributed.ClockDelta import *
-
 from direct.directnotify import DirectNotifyGlobal
 from direct.distributed import DistributedObjectAI
 from toontown.toon import NPCToons
@@ -19,7 +15,6 @@ class DistributedTutorialInteriorAI(DistributedObjectAI.DistributedObjectAI):
         self.zoneId=zoneId
         self.building=building
         self.tutorialNpcId = npcId
-
 
         # Make any npcs that may be in this interior zone
         # If there are none specified, this will just be an empty list

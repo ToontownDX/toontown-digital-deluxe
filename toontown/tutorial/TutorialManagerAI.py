@@ -1,10 +1,9 @@
-from otp.ai.AIBaseGlobal import *
 from panda3d.toontown import DNAStorage
 from direct.distributed import DistributedObjectAI
 from direct.directnotify import DirectNotifyGlobal
 from toontown.building import TutorialBuildingAI, TutorialHQBuildingAI
 from . import SuitPlannerTutorialAI
-from toontown.toonbase import TTLocalizer, ToontownBattleGlobals
+from toontown.toonbase import ToontownBattleGlobals
 from toontown.toon import NPCToons
 from toontown.ai import BlackCatHolidayMgrAI, DistributedBlackCatMgrAI
 
@@ -47,8 +46,6 @@ class TutorialManagerAI(DistributedObjectAI.DistributedObjectAI):
         # key is avId, value is real time when the request was made
         self.avIdsRequestingSkip = {}
         self.accept("avatarEntered", self.waitingToonEntered )
-
-        return None
 
     def requestTutorial(self):
         # TODO: possible security breach: what if client is repeatedly
@@ -97,7 +94,6 @@ class TutorialManagerAI(DistributedObjectAI.DistributedObjectAI):
             # No cogs defeated
             av.b_setCogStatus([1] * 32)
             av.b_setCogCount([0] * 32)
-        return
 
     def allDone(self):
         avId = self.air.getAvatarIdFromSender()
@@ -116,7 +112,6 @@ class TutorialManagerAI(DistributedObjectAI.DistributedObjectAI):
                 " isn't here, but just finished a tutorial. " +
                 "I will ignore this."
                 )
-        return
 
     def __createTutorial(self, avId):
         if self.playerDict.get(avId):
@@ -211,7 +206,6 @@ class TutorialManagerAI(DistributedObjectAI.DistributedObjectAI):
                 " isn't here, but just rejected a tutorial. " +
                 "I will ignore this."
                 )
-        return
 
     def respondToSkipTutorial(self, avId, av):
         """Reply to the client if we let him skip the tutorial."""
@@ -260,7 +254,6 @@ class TutorialManagerAI(DistributedObjectAI.DistributedObjectAI):
                 "I will ignore this."
                 )
         self.sendUpdateToAvatarId(avId, "skipTutorialResponse", [response])
-        return
 
     def waitingToonEntered(self, av):
         """Check if the avatar is someone who's requested to skip, then proceed accordingly."""
@@ -276,7 +269,6 @@ class TutorialManagerAI(DistributedObjectAI.DistributedObjectAI):
                 self.sendUpdateToAvatarId(avId, "skipTutorialResponse", [0])
             del self.avIdsRequestingSkip[avId]
             self.removeTask("skipTutorialToon-%d" % avId)
-
 
     def waitForToonToEnter(self,avId):
         """Mark our toon as requesting to skip, and start a task to timeout for it."""
@@ -308,12 +300,8 @@ class TutorialManagerAI(DistributedObjectAI.DistributedObjectAI):
                                                           streetZone,
                                                           shopZone,
                                                           hqZone])
-        return
 
     def __handleUnexpectedExit(self, avId):
         self.notify.warning("Avatar: " + str(avId) +
                             " has exited unexpectedly")
         self.__destroyTutorial(avId)
-        return
-
-

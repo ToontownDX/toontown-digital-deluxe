@@ -33,14 +33,13 @@ class TutorialHQBuildingAI:
         del self.insideDoor0
         self.insideDoor1.requestDelete()
         del self.insideDoor1
-        return
 
     def setup(self, blockNumber):
         # The interior
         self.interior=DistributedHQInteriorAI.DistributedHQInteriorAI(
             blockNumber, self.air, self.interiorZone)
 
-        # We do not use a standard npc toon here becuase these npcs are created on
+        # We do not use a standard npc toon here because these npcs are created on
         # the fly for as many tutorials as we need. The interior zone is not known
         # until the ai allocates a zone, so we fabricate the description here.
         desc = (self.interiorZone, TTLocalizer.TutorialHQOfficerName, ('dls', 'ms', 'm', 'm', 6,0,6,6,0,10,0,10,2,9), "m", 1, 0)
@@ -101,7 +100,6 @@ class TutorialHQBuildingAI:
         self.insideDoor1=insideDoor1
         # hide the periscope
         self.interior.setTutorial(1)
-        return
 
     def unlockDoor(self, door):
         door.setDoorLock(FADoorCodes.UNLOCKED)

@@ -1,7 +1,6 @@
-from otp.ai.AIBaseGlobal import *
+from panda3d.core import Point3, Vec3
 
 from direct.directnotify import DirectNotifyGlobal
-from toontown.battle import SuitBattleGlobals
 from . import DistributedSuitBaseAI
 
 
