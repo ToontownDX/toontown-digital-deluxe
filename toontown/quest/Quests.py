@@ -2895,7 +2895,7 @@ QuestDict = {
     # access to Daisy Gardens.
     3238 : ( DG_TIER, Start, (RecoverItemQuest, Anywhere, 1, 2, VeryEasy, 'm'), Any, ToonHQ, NA, (3239),
              TTLocalizer.QuestDialogDict[3238]),
-    3239 : ( DG_TIER, Cont, (RecoverItemQuest, Anywhere, 1, 5012, Hard, 'm'), Same, Same, 302, NA,
+    3239 : ( DG_TIER, Cont, (RecoverItemQuest, Anywhere, 1, 5012, Easy, 'm'), Same, Same, 302, NA,
              TTLocalizer.QuestDialogDict[3239]),
 
     # A Legal Eagle has stolen the Key to Daisy Gardens.  Reclaim it
@@ -2903,7 +2903,7 @@ QuestDict = {
     # access to Daisy Gardens.
     3242 : ( DG_TIER, Start, (RecoverItemQuest, Anywhere, 1, 2, VeryEasy, 'le'), Any, ToonHQ, NA, (3243),
              TTLocalizer.QuestDialogDict[3242]),
-    3243 : ( DG_TIER, Cont, (RecoverItemQuest, Anywhere, 1, 5012, Hard, 'le'), Same, Same, 302, NA,
+    3243 : ( DG_TIER, Cont, (RecoverItemQuest, Anywhere, 1, 5012, Easy, 'le'), Same, Same, 302, NA,
              TTLocalizer.QuestDialogDict[3243]),
 
     # OBSOLETE: These two quests have been removed to make way for the Cog HQ quests
@@ -3136,19 +3136,19 @@ QuestDict = {
     #   Lumber Jack, Tabitha, Barry
     4215 : ( MM_TIER+1, Start, (VisitQuest,), Any, 4302, NA, 4216,
               TTLocalizer.QuestDialogDict[4215]),
-    4216 : ( MM_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 4005, VeryHard, 'gh'), 4302, Same, NA, 4217,
+    4216 : ( MM_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 4005, VeryEasy, 'gh'), 4302, Same, NA, 4217,
               TTLocalizer.QuestDialogDict[4216]),
     4217 : ( MM_TIER+1, Cont, (DeliverItemQuest, 4005), Same, 4203, NA, 4218,
              TTLocalizer.QuestDialogDict[4217]),
     4218 : ( MM_TIER+1, Cont, (VisitQuest,), Any, 4302, NA, 4219,
              TTLocalizer.QuestDialogDict[4218]),
-    4219 : ( MM_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 4006, VeryHard, 'gh'), Same, Same, NA, 4220,
+    4219 : ( MM_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 4006, Easy, 'gh'), Same, Same, NA, 4220,
              TTLocalizer.QuestDialogDict[4219]),
     4220 : ( MM_TIER+1, Cont, (DeliverItemQuest, 4006), Same, 4308, NA, 4221,
              TTLocalizer.QuestDialogDict[4220]),
     4221 : (MM_TIER+1, Cont, (VisitQuest,), Any, 4302, NA, 4222,
             TTLocalizer.QuestDialogDict[4221]),
-    4222 : ( MM_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 4007, VeryHard, 'gh'), Same, Same, NA, 4223,
+    4222 : ( MM_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 4007, Medium, 'gh'), Same, Same, NA, 4223,
              TTLocalizer.QuestDialogDict[4222]),
     4223 : ( MM_TIER+1, Cont, (DeliverItemQuest, 4007), Same, 4202, NA, 4224,
              TTLocalizer.QuestDialogDict[4223]),
@@ -3423,13 +3423,13 @@ QuestDict = {
     # your reward is +1 HP.
     5200 : ( BR_TIER+1, Start, (VisitQuest,), Any, 3110, NA, (5201, 5261, 5262, 5263),
              TTLocalizer.QuestDialogDict[5200]),
-    5201 : ( BR_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 3001, VeryHard, 'hh'), 3110, Same, 100, NA,
+    5201 : ( BR_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 3001, Medium, 'hh'), 3110, Same, 100, NA,
              TTLocalizer.QuestDialogDict[5201]),
-    5261 : ( BR_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 3001, VeryHard, 'tf'), 3110, Same, 100, NA,
+    5261 : ( BR_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 3001, Medium, 'tf'), 3110, Same, 100, NA,
              TTLocalizer.QuestDialogDict[5261]),
-    5262 : ( BR_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 3001, VeryHard, 'mb'), 3110, Same, 100, NA,
+    5262 : ( BR_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 3001, Medium, 'mb'), 3110, Same, 100, NA,
              TTLocalizer.QuestDialogDict[5262]),
-    5263 : ( BR_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 3001, VeryHard, 'sd'), 3110, Same, 100, NA,
+    5263 : ( BR_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 3001, Medium, 'sd'), 3110, Same, 100, NA,
              TTLocalizer.QuestDialogDict[5263]),
 
     # Toboggan Ted and his toboggan team crashed while racing and now
@@ -3439,7 +3439,7 @@ QuestDict = {
     # Your eventual reward is the large bag (max gag = 50).
     5202 : ( BR_TIER+1, Start, (VisitQuest,), Any, 3108, NA, (5203),
              TTLocalizer.QuestDialogDict[5202]),
-    5203 : ( BR_TIER+1, Start, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 1, 3002, VeryHard, Any), 3108, Same, NA, (5204),
+    5203 : ( BR_TIER+1, Start, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 1, 3002, Easy, Any), 3108, Same, NA, (5204),
              TTLocalizer.QuestDialogDict[5203]),
     5204 : ( BR_TIER+1, Cont, (VisitQuest,), Same, 3205, NA, (5205),
              TTLocalizer.QuestDialogDict[5204]),
@@ -3465,15 +3465,15 @@ QuestDict = {
              TTLocalizer.QuestDialogDict[5210]),
     5211 : ( BR_TIER+1, Start, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 1, 3004, Medium, 'le'), 3206, Same, NA, (5212),
              TTLocalizer.QuestDialogDict[5211]),
-    5264 : ( BR_TIER+1, Start, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 1, 3004, Hard, 'ls'), 3206, Same, NA, (5212),
+    5264 : ( BR_TIER+1, Start, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 1, 3004, Medium, 'ls'), 3206, Same, NA, (5212),
              TTLocalizer.QuestDialogDict[5264]),
-    5265 : ( BR_TIER+1, Start, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 1, 3004, Hard, 'm'), 3206, Same, NA, (5212),
+    5265 : ( BR_TIER+1, Start, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 1, 3004, Medium, 'm'), 3206, Same, NA, (5212),
              TTLocalizer.QuestDialogDict[5265]),
-    5266 : ( BR_TIER+1, Start, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 1, 3004, Hard, 'cr'), 3206, Same, NA, (5212),
+    5266 : ( BR_TIER+1, Start, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 1, 3004, Medium, 'cr'), 3206, Same, NA, (5212),
              TTLocalizer.QuestDialogDict[5266]),
     5212 : ( BR_TIER+1, Cont, (DeliverItemQuest, 3004), Same, 3111, NA, (5213),
              TTLocalizer.QuestDialogDict[5212]),
-    5213 : ( BR_TIER+1, Cont, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 10, 3005, Hard, Any), Same, Same, NA, (5214),
+    5213 : ( BR_TIER+1, Cont, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 10, 3005, Easy, Any), Same, Same, NA, (5214),
              TTLocalizer.QuestDialogDict[5213]),
     5214 : ( BR_TIER+1, Cont, (VisitQuest,), Same, 3119, NA, (5215),
              TTLocalizer.QuestDialogDict[5214]),
@@ -3529,13 +3529,13 @@ QuestDict = {
              TTLocalizer.QuestDialogDict[5268]),
     5269 : ( BR_TIER+1, Cont, (CogTrackQuest, ToontownGlobals.TheBrrrgh, 8, 'c'), Same, Same, NA, (5230, 5270, 5271, 5272),
              TTLocalizer.QuestDialogDict[5269]),
-    5230 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3010, Hard, 'rb'), Same, Same, NA, (5231),
+    5230 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3010, Easy, 'rb'), Same, Same, NA, (5231),
              TTLocalizer.QuestDialogDict[5230]),
-    5270 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3010, Hard, 'tbc'), Same, Same, NA, (5231),
+    5270 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3010, Easy, 'tbc'), Same, Same, NA, (5231),
              TTLocalizer.QuestDialogDict[5270]),
-    5271 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3010, Hard, 'mh'), Same, Same, NA, (5231),
+    5271 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3010, Easy, 'mh'), Same, Same, NA, (5231),
              TTLocalizer.QuestDialogDict[5271]),
-    5272 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3010, Medium, 'bw'), Same, Same, NA, (5231),
+    5272 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3010, Easy, 'bw'), Same, Same, NA, (5231),
              TTLocalizer.QuestDialogDict[5272]),
     5231 : ( BR_TIER+1, Cont, (DeliverItemQuest, 3010), Same, 3208, NA, (5232),
              TTLocalizer.QuestDialogDict[5231]),
@@ -3551,7 +3551,7 @@ QuestDict = {
     # problems is a measly +2 HP.
     5243 : ( BR_TIER+1, Start, (VisitQuest,), Any, 3217, NA, (5244),
              TTLocalizer.QuestDialogDict[5243]),
-    5244 : ( BR_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 2007, VeryHard, 'mm'), 3217, Same, NA, (5245),
+    5244 : ( BR_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 2007, Medium, 'mm'), 3217, Same, NA, (5245),
              TTLocalizer.QuestDialogDict[5244]),
     5245 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3017, Hard, AnyFish), Same, Same, NA, (5246),
              TTLocalizer.QuestDialogDict[5245]),
@@ -3563,23 +3563,23 @@ QuestDict = {
     # him recover these items and he'll reward you with +3 HP
     5251 : ( BR_TIER+1, Start, (VisitQuest,), Any, 3134, NA, (5252),
              TTLocalizer.QuestDialogDict[5251]),
-    5252 : ( BR_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 3019, VeryHard, Any), 3134, Same, NA, (5253, 5273, 5274, 5275),
+    5252 : ( BR_TIER+1, Start, (RecoverItemQuest, Anywhere, 1, 3019, Medium, Any), 3134, Same, NA, (5253, 5273, 5274, 5275),
              TTLocalizer.QuestDialogDict[5252]),
-    5253 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3020, VeryHard, "cr"), Same, Same, NA, (5254, 5282, 5283, 5284),
+    5253 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3020, Easy, "cr"), Same, Same, NA, (5254, 5282, 5283, 5284),
              TTLocalizer.QuestDialogDict[5253]),
-    5273 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3020, VeryHard, "m"), Same, Same, NA, (5254, 5282, 5283, 5284),
+    5273 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3020, Easy, "m"), Same, Same, NA, (5254, 5282, 5283, 5284),
              TTLocalizer.QuestDialogDict[5273]),
-    5274 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3020, VeryHard, "ls"), Same, Same, NA, (5254, 5282, 5283, 5284),
+    5274 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3020, Easy, "ls"), Same, Same, NA, (5254, 5282, 5283, 5284),
              TTLocalizer.QuestDialogDict[5274]),
-    5275 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3020, Hard, "le"), Same, Same, NA, (5254, 5282, 5283, 5284),
+    5275 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3020, Easy, "le"), Same, Same, NA, (5254, 5282, 5283, 5284),
              TTLocalizer.QuestDialogDict[5275]),
-    5254 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3021, VeryHard, "mh"), Same, Same, 102, NA,
+    5254 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3021, VeryEasy, "mh"), Same, Same, 102, NA,
              TTLocalizer.QuestDialogDict[5254]),
-    5282 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3021, VeryHard, "tbc"), Same, Same, 102, NA,
+    5282 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3021, VeryEasy, "tbc"), Same, Same, 102, NA,
              TTLocalizer.QuestDialogDict[5282]),
-    5283 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3021, VeryHard, "rb"), Same, Same, 102, NA,
+    5283 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3021, VeryEasy, "rb"), Same, Same, 102, NA,
              TTLocalizer.QuestDialogDict[5283]),
-    5284 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3021, Hard, "bw"), Same, Same, 102, NA,
+    5284 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 1, 3021, VeryEasy, "bw"), Same, Same, 102, NA,
              TTLocalizer.QuestDialogDict[5284]),
 
     # Wynne Chill wants to trade.  If you wipe out cogs for her, she'll
@@ -3605,7 +3605,7 @@ QuestDict = {
     # and he will knit you a large bag (max gag = 50).
     5303 : ( BR_TIER+1, Start, (VisitQuest,), Any, 3318, NA, (5304),
              TTLocalizer.QuestDialogDict[5303]),
-    5304 : ( BR_TIER+1, Cont, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 1, 3024, VeryHard, 'l', 'track'), Same, Same, NA, (5305),
+    5304 : ( BR_TIER+1, Cont, (RecoverItemQuest, ToontownGlobals.TheBrrrgh, 1, 3024, Medium, 'l', 'track'), Same, Same, NA, (5305),
              TTLocalizer.QuestDialogDict[5304]),
     5305 : ( BR_TIER+1, Cont, (CogLevelQuest, Anywhere, 20, 7), Same, Same, NA, (5306),
              TTLocalizer.QuestDialogDict[5305]),
@@ -3623,7 +3623,7 @@ QuestDict = {
              TTLocalizer.QuestDialogDict[5309]),
     5310 : ( BR_TIER+1, Cont, (VisitQuest,), Same, 3113, NA, (5311),
              TTLocalizer.QuestDialogDict[5310]),
-    5311 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 2, 3026, Medium, 'le'), Same, Same, NA, (5312),
+    5311 : ( BR_TIER+1, Cont, (RecoverItemQuest, Anywhere, 2, 3026, VeryEasy, 'le'), Same, Same, NA, (5312),
              TTLocalizer.QuestDialogDict[5311]),
     5312 : ( BR_TIER+1, Cont, (DeliverItemQuest, 3026), Same, 3312, 502, NA,
              TTLocalizer.QuestDialogDict[5312]),
@@ -3654,13 +3654,13 @@ QuestDict = {
     # your new track.
     903 : ( BR_TIER+2, Start, (VisitQuest,), Any, 3112, NA, (5234, 5278),
             TTLocalizer.QuestDialogDict[903]),
-    5234 : ( BR_TIER+2, Start, (RecoverItemQuest, Anywhere, 6, 3012, Medium, 'tbc'), 3112, Same, NA, (5235, 5279),
+    5234 : ( BR_TIER+2, Start, (RecoverItemQuest, Anywhere, 6, 3012, VeryEasy, 'tbc'), 3112, Same, NA, (5235, 5279),
              TTLocalizer.QuestDialogDict[5234]),
-    5278 : ( BR_TIER+2, Start, (RecoverItemQuest, Anywhere, 6, 3022, Medium, 'mh'), 3112, Same, NA, (5235, 5279),
+    5278 : ( BR_TIER+2, Start, (RecoverItemQuest, Anywhere, 6, 3022, VeryEasy, 'mh'), 3112, Same, NA, (5235, 5279),
              TTLocalizer.QuestDialogDict[5278]),
-    5235 : ( BR_TIER+2, Cont, (RecoverItemQuest, Anywhere, 1, 3013, Hard, 'rb'), Same, Same, NA, (5236),
+    5235 : ( BR_TIER+2, Cont, (RecoverItemQuest, Anywhere, 1, 3013, Medium, 'rb'), Same, Same, NA, (5236),
              TTLocalizer.QuestDialogDict[5235]),
-    5279 : ( BR_TIER+2, Cont, (RecoverItemQuest, Anywhere, 1, 3013, Medium, 'bw'), Same, Same, NA, (5236),  # lawbots are a little uncommon in BR
+    5279 : ( BR_TIER+2, Cont, (RecoverItemQuest, Anywhere, 1, 3013, Medium, 'bw'), Same, Same, NA, (5236),
              TTLocalizer.QuestDialogDict[5279]),
     5236 : ( BR_TIER+2, Cont, (RecoverItemQuest, Anywhere, 1, 3014, VeryHard, AnyFish), Same, Same, NA, (5237),
              TTLocalizer.QuestDialogDict[5236]),
@@ -3673,9 +3673,9 @@ QuestDict = {
              TTLocalizer.QuestDialogDict[5280]),
     5239 : ( BR_TIER+2, Cont, (DeliverItemQuest, 3015), Same, 3112, NA, (5240, 5281),
              TTLocalizer.QuestDialogDict[5239]),
-    5240 : ( BR_TIER+2, Cont, (RecoverItemQuest, Anywhere, 1, 3016, Hard, 'bw'), Same, Same, NA, (5241),
+    5240 : ( BR_TIER+2, Cont, (RecoverItemQuest, Anywhere, 1, 3016, Medium, 'bw'), Same, Same, NA, (5241),
              TTLocalizer.QuestDialogDict[5240]),
-    5281 : ( BR_TIER+2, Cont, (RecoverItemQuest, Anywhere, 1, 3023, Hard, 'mh'), Same, Same, NA, (5241),
+    5281 : ( BR_TIER+2, Cont, (RecoverItemQuest, Anywhere, 1, 3023, Medium, 'mh'), Same, Same, NA, (5241),
              TTLocalizer.QuestDialogDict[5281]),
     5241 : ( BR_TIER+2, Cont, (BuildingQuest, Anywhere, 20, Any, 4), Same, Same, NA, (5242),
              TTLocalizer.QuestDialogDict[5241]),
@@ -3868,9 +3868,9 @@ QuestDict = {
     # Lawful Linda is fixing her answering machine.
     # Help her & she'll give you a 2LP reward.
     6211 : ( DL_TIER, Start, (VisitQuest,), Any, 9217, NA, 6212, TTLocalizer.QuestDialogDict[6211]),
-    6212 : ( DL_TIER, Start, (RecoverItemQuest, Anywhere, 3, 6002, Medium, 'bc'), 9217, Same, NA, 6213, TTLocalizer.QuestDialogDict[6212]),
-    6213 : ( DL_TIER, Cont, (RecoverItemQuest, Anywhere, 1, 6003, Hard, 'mb'), Same, Same, NA, 6214, TTLocalizer.QuestDialogDict[6213]),
-    6214 : ( DL_TIER, Cont, (RecoverItemQuest, Anywhere, 1, 6004, VeryHard, 'pp'), Same, Same, 101, NA, TTLocalizer.QuestDialogDict[6214]),
+    6212 : ( DL_TIER, Start, (RecoverItemQuest, Anywhere, 3, 6002, Hard, 'bc'), 9217, Same, NA, 6213, TTLocalizer.QuestDialogDict[6212]),
+    6213 : ( DL_TIER, Cont, (RecoverItemQuest, Anywhere, 1, 6003, Medium, 'mb'), Same, Same, NA, 6214, TTLocalizer.QuestDialogDict[6213]),
+    6214 : ( DL_TIER, Cont, (RecoverItemQuest, Anywhere, 1, 6004, Hard, 'pp'), Same, Same, 101, NA, TTLocalizer.QuestDialogDict[6214]),
 
     # Scratch Rocco's back and he'll scratch yours.
     # In fact, he'll give you a 3 LP bonus.
@@ -3883,7 +3883,7 @@ QuestDict = {
     6232 : ( DL_TIER, Start, (VisitQuest,), 9203, 9103, NA, 6233, TTLocalizer.QuestDialogDict[6232]),
     6233 : ( DL_TIER, Cont, (CogTrackQuest, ToontownGlobals.CashbotHQ, 10, 'm'), Same, Same, NA, 6234, TTLocalizer.QuestDialogDict[6233]),
     6234 : ( DL_TIER, Cont, (VisitQuest,), Same, 9203, NA, 6235, TTLocalizer.QuestDialogDict[6234]),
-    6235 : ( DL_TIER, Cont, (RecoverItemQuest, ToontownGlobals.CashbotHQ, 1, 6001, VeryHard, 'm', 'track'), Same, Same, 4000, NA, TTLocalizer.QuestDialogDict[6235]),
+    6235 : ( DL_TIER, Cont, (RecoverItemQuest, ToontownGlobals.CashbotHQ, 1, 6001, Medium, 'm', 'track'), Same, Same, 4000, NA, TTLocalizer.QuestDialogDict[6235]),
 
     # The Countess can't concentrate on counting her sheep with all
     # these Cogs around. Clean up a bit and she'll reward you handsomely.
@@ -3925,7 +3925,7 @@ QuestDict = {
     # reading lamps! Retrieve them and he'll give you
     # another cog Suit piece.
     6291 : ( DL_TIER, Start, (VisitQuest,), Any, 9226, NA, 6292, TTLocalizer.QuestDialogDict[6291]),
-    6292 : ( DL_TIER, Start, (RecoverItemQuest, ToontownGlobals.DonaldsDreamland, 1, 6005, VeryHard, 'm', 'track'), 9226, Same, 4002, NA, TTLocalizer.QuestDialogDict[6292]),
+    6292 : ( DL_TIER, Start, (RecoverItemQuest, ToontownGlobals.DonaldsDreamland, 3, 6005, Easy, 'm', 'track'), 9226, Same, 4002, NA, TTLocalizer.QuestDialogDict[6292]),
 
     # Cashbot HQ quests
     # HQ/Exterior - 7, 8, 9
@@ -4129,7 +4129,7 @@ QuestDict = {
     7240 : ( DL_TIER+1, Start, (VisitQuest,), 9114, 9215, NA, 7241, TTLocalizer.QuestDialogDict[7240]),
     7241 : ( DL_TIER+1, Cont, (RecoverItemQuest, ToontownGlobals.DonaldsDreamland, 1, 7011, Hard, AnyFish), Same, Same, NA, 7242, TTLocalizer.QuestDialogDict[7241]),
     7242 : ( DL_TIER+1, Cont, (RecoverItemQuest, ToontownGlobals.DonaldsDreamland, 1, 7012, VeryHard, AnyFish), Same, Same, NA, 7243, TTLocalizer.QuestDialogDict[7242]),
-    7243 : ( DL_TIER+1, Cont, (RecoverItemQuest, ToontownGlobals.CashbotHQ, 1, 7013, Hard, 'ls'), Same, Same, NA, 7244, TTLocalizer.QuestDialogDict[7243]),
+    7243 : ( DL_TIER+1, Cont, (RecoverItemQuest, ToontownGlobals.CashbotHQ, 1, 7013, Medium, 'ls'), Same, Same, NA, 7244, TTLocalizer.QuestDialogDict[7243]),
     7244 : ( DL_TIER+1, Cont, (DeliverItemQuest, 7014), Same, 9114, 4007, NA, TTLocalizer.QuestDialogDict[7244]),
 
     # Cashbot HQ quests
