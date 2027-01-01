@@ -2,6 +2,7 @@
 
 from toontown.toonbase.ToonBaseGlobal import *
 from panda3d.core import Point3
+from panda3d.toontown import DNADoor
 from direct.interval.IntervalGlobal import *
 from direct.distributed.ClockDelta import *
 from direct.showbase import Audio3DManager
@@ -17,7 +18,6 @@ import random
 import time
 from . import ToonInteriorColors
 from toontown.hood import ZoneUtil
-from toontown.toon import ToonDNA, ToonHead
 
 class DistributedToonHallInterior(DistributedToonInterior):
     if __debug__:
@@ -968,7 +968,6 @@ class DistributedToonHallInterior(DistributedToonInterior):
         self.flatDuck.show()
         self.flatMonkey.show()
         self.flatHorse.show()
-        pass
 
     def exitFlat(self):
         """Cleanup Flat phase."""
@@ -977,7 +976,6 @@ class DistributedToonHallInterior(DistributedToonInterior):
         self.flatDuck.hide()
         self.flatMonkey.hide()
         self.flatHorse.hide()
-        pass
 
     def enterOff(self):
         """
@@ -1006,70 +1004,9 @@ class DistributedToonHallInterior(DistributedToonInterior):
 
     def enterToon(self):
         assert self.notify.debugStateCall(self)
-        self.toonhallView = (Point3(0,-5,3), # pos
-                        Point3(0,12.0,7.0),                 # fwd
-                        Point3(0.0,10.0,5.0),                  # up
-                        Point3(0.0,10.0,5.0),                # down
-                        1)
-        self.setupCollisions(2.5)
-        self.firstEnter = 1
-
-        self.accept('CamChangeColl'+'-into', self.handleCloseToWall)
 
     def exitToon(self):
         assert self.notify.debugStateCall(self)
-
-    def handleCloseToWall(self, collEntry):
-        # We don't want to change camera's near the ropes
-        if self.firstEnter == 0:
-            return
-        interiorRopes = self.interior.find("**/*interior_ropes")
-        if interiorRopes==collEntry.getIntoNodePath().getParent():
-            return
-        self.restoreCam()
-        self.accept('CamChangeColl'+'-exit', self.handleAwayFromWall)
-
-    def handleAwayFromWall(self, collEntry):
-        if self.firstEnter == 1:
-            # Remove existing collisions which handled first entrance
-            self.cleanUpCollisions()
-            # Add new collisions
-            self.setupCollisions(0.75)
-            self.oldView = base.localAvatar.cameraIndex
-            base.localAvatar.addCameraPosition(self.toonhallView)
-            self.firstEnter = 0
-            self.setUpToonHallCam()
-            return
-
-        flippy = self.interior.find("**/*Flippy*/*NPCToon*")
-        if flippy==collEntry.getIntoNodePath():
-            self.setUpToonHallCam()
-
-    def setupCollisions(self, radius):
-        # Add a collision solid to handle camera changes
-        r = base.localAvatar.getClampedAvatarHeight()*radius
-
-        cs = CollisionSphere(0,0,0, r)
-        cn = CollisionNode('CamChangeColl')
-        cn.addSolid(cs)
-        cn.setFromCollideMask(ToontownGlobals.WallBitmask)
-        cn.setIntoCollideMask(BitMask32.allOff())
-
-        self.camChangeNP = base.localAvatar.getPart('torso', '1000').attachNewNode(cn)
-
-        self.cHandlerEvent = CollisionHandlerEvent()
-        self.cHandlerEvent.addInPattern('%fn-into')
-        self.cHandlerEvent.addOutPattern('%fn-exit')
-
-        base.cTrav.addCollider(self.camChangeNP, self.cHandlerEvent)
-
-    def cleanUpCollisions(self):
-        base.cTrav.removeCollider(self.camChangeNP)
-        self.camChangeNP.detachNode()
-        if hasattr(self, 'camChangeNP'):
-            del self.camChangeNP
-        if hasattr(self, 'cHandlerEvent'):
-            del self.cHandlerEvent
 
     def cleanUpSounds(self):
 
@@ -1110,23 +1047,9 @@ class DistributedToonHallInterior(DistributedToonInterior):
             __cleanUpSound__(self.arrowSfx)
             del self.arrowSfx
 
-    def setUpToonHallCam(self):
-        base.localAvatar.setCameraFov(75)
-        base.localAvatar.setCameraSettings(self.toonhallView)
-
-    def restoreCam(self):
-        base.localAvatar.setCameraFov(ToontownGlobals.DefaultCameraFov)
-        if hasattr(self, 'oldView'):
-            base.localAvatar.setCameraPositionByIndex(self.oldView)
-
     def disable(self):
         assert self.notify.debugStateCall(self)
-        self.setUpToonHallCam()
-        base.localAvatar.removeCameraPosition()
-        base.localAvatar.resetCameraPosition()
-        self.restoreCam()
         self.ignoreAll()
-        self.cleanUpCollisions()
         if hasattr(self, 'sillyFSM'):
             self.sillyFSM.requestFinalState()
             del self.sillyFSM
@@ -1136,4 +1059,3 @@ class DistributedToonHallInterior(DistributedToonInterior):
         assert self.notify.debugStateCall(self)
         #self.sillyFSM.requestFinalState()
         DistributedToonInterior.delete(self)
-
