@@ -4,7 +4,7 @@ from . import DistributedTTTreasureAI
 
 class TTTreasurePlannerAI(RegenTreasurePlannerAI.RegenTreasurePlannerAI):
     def __init__(self, zoneId):
-        self.healAmount = 3
+        self.healAmount = 4
         RegenTreasurePlannerAI.RegenTreasurePlannerAI.__init__(
             self,
             zoneId,

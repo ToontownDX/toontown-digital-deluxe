@@ -2693,7 +2693,7 @@ class DistributedToonAI(DistributedPlayerAI.DistributedPlayerAI,
                               self.uniqueName("safeZoneToonUp"))
 
     def toonUpTask(self, task):
-        self.toonUp(1)
+        self.toonUp(2)
         self.__waitForNextToonUp()
         return Task.done
 
