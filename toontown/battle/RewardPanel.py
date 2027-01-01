@@ -295,7 +295,7 @@ class RewardPanel(DirectFrame):
     #    self.gagList = []
     #    return None
 
-    def getNextExpValue(self, curSkill, trackIndex):
+    def getNextExpValue(self, curSkill):
         """
         Return the number of total experience to get to the next
         track. If the current experience equals or exceeds the highest
@@ -303,13 +303,13 @@ class RewardPanel(DirectFrame):
         """
         # The last value is the default
         retVal = ToontownBattleGlobals.UberSkill
-        for amount in ToontownBattleGlobals.Levels[trackIndex]:
+        for amount in ToontownBattleGlobals.Levels:
             if curSkill < amount:
                 retVal = amount
                 return retVal
         return retVal
 
-    def getNextExpValueUber(self, curSkill, trackIndex):
+    def getNextExpValueUber(self):
         """
         Return the number of total experience to get to the next
         track. If the current experience equals or exceeds the highest
@@ -463,20 +463,20 @@ class RewardPanel(DirectFrame):
                 trackBar.show()
 
                 if curExp >= ToontownBattleGlobals.UnpaidMaxSkill and toon.getGameAccess() != OTPGlobals.AccessFull:
-                    nextExp = self.getNextExpValue(curExp, i)
+                    nextExp = self.getNextExpValue(curExp)
                     trackBar["range"] = nextExp
                     trackBar["value"] = ToontownBattleGlobals.UnpaidMaxSkill
                     trackBar["text"] = (TTLocalizer.InventoryGuestExp)
 
                 elif curExp >= ToontownBattleGlobals.regMaxSkill:
-                    nextExp = self.getNextExpValueUber(curExp, i)
+                    nextExp = self.getNextExpValueUber()
                     trackBar["range"] = nextExp
                     uberCurrExp = curExp - ToontownBattleGlobals.regMaxSkill
                     trackBar["value"] = uberCurrExp
                     trackBar["text"] = (TTLocalizer.InventoryUberTrackExp %
                                                   {"nextExp": ToontownBattleGlobals.MaxSkill - curExp,})
                 else:
-                    nextExp = self.getNextExpValue(curExp, i)
+                    nextExp = self.getNextExpValue(curExp)
                     trackBar["range"] = nextExp
                     trackBar["value"] = curExp
                     trackBar["text"] = ("%s/%s" % (curExp, nextExp))
@@ -491,7 +491,7 @@ class RewardPanel(DirectFrame):
         trackBar = self.trackBars[track]
         oldValue = trackBar["value"]
         newValue = min(ToontownBattleGlobals.MaxSkill, newValue)
-        nextExp = self.getNextExpValue(newValue, track)
+        nextExp = self.getNextExpValue(newValue)
 
         if newValue >= ToontownBattleGlobals.UnpaidMaxSkill and toon.getGameAccess() != OTPGlobals.AccessFull:
             newValue = oldValue
@@ -499,7 +499,7 @@ class RewardPanel(DirectFrame):
 
         elif newValue >= ToontownBattleGlobals.regMaxSkill:
             newValue = newValue - ToontownBattleGlobals.regMaxSkill
-            nextExp = self.getNextExpValueUber(newValue, track)
+            nextExp = self.getNextExpValueUber()
             trackBar["text"] = (TTLocalizer.InventoryUberTrackExp %
                                             {"nextExp": ToontownBattleGlobals.UberSkill - newValue,})
         else:
@@ -775,7 +775,7 @@ class RewardPanel(DirectFrame):
         intervalList.append(Wait(0.4))
 
         # Insert "new gag" panel here, if needed.
-        nextExpValue = self.getNextExpValue(origSkill, track)
+        nextExpValue = self.getNextExpValue(origSkill)
         finalGagFlag = 0
         while ((origSkill + earnedSkill >= nextExpValue) and
                (origSkill < nextExpValue) and
@@ -786,9 +786,9 @@ class RewardPanel(DirectFrame):
                 pass
             elif nextExpValue != ToontownBattleGlobals.MaxSkill:
                 intervalList += self.getNewGagIntervalList(
-                    toon, track, ToontownBattleGlobals.Levels[track].index(nextExpValue))
+                    toon, track, ToontownBattleGlobals.Levels.index(nextExpValue))
             # Get the next value
-            newNextExpValue = self.getNextExpValue(nextExpValue, track)
+            newNextExpValue = self.getNextExpValue(nextExpValue)
             # If the next value is the old one, we hit the top, and
             # have nothing more to add. Otherwise, set the nextExpValue,
             # and loop around again to see if we have another new gag
@@ -803,14 +803,14 @@ class RewardPanel(DirectFrame):
         #hasUber = toon.inventory.numItem(track, uberIndex)
 
         currentSkill = origSkill + earnedSkill
-        uberSkill = ToontownBattleGlobals.UberSkill + ToontownBattleGlobals.Levels[track][ToontownBattleGlobals.LAST_REGULAR_GAG_LEVEL + 1]
+        uberSkill = ToontownBattleGlobals.UberSkill + ToontownBattleGlobals.Levels[ToontownBattleGlobals.LAST_REGULAR_GAG_LEVEL + 1]
         #print("Track %s hasUber %s current %s req %s" % (track, hasUber, currentSkill, uberSkill))
         if (currentSkill >= uberSkill) and not (hasUber > 0):
             #print("adding Uber track")
             intervalList += self.getUberGagIntervalList(
                toon, track, (ToontownBattleGlobals.LAST_REGULAR_GAG_LEVEL + 1))
             intervalList.append(Wait(0.4))
-            skillDiff = currentSkill - ToontownBattleGlobals.Levels[track][ToontownBattleGlobals.LAST_REGULAR_GAG_LEVEL + 1]
+            skillDiff = currentSkill - ToontownBattleGlobals.Levels[ToontownBattleGlobals.LAST_REGULAR_GAG_LEVEL + 1]
 
             barTime = math.log(skillDiff + 1)
             numTicks = int(math.ceil(barTime / tickDelay))

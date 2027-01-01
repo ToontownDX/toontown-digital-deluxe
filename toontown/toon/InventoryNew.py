@@ -415,7 +415,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
 
             self.buttons.append([])
 
-            for item in range(0, len(Levels[track])):
+            for item in range(0, len(Levels)):
                 button = DirectButton(
                     parent = self.trackRows[track],
                     image = (self.upButton,
@@ -711,7 +711,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -759,7 +759,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -817,7 +817,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -845,7 +845,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -897,7 +897,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -950,7 +950,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -984,7 +984,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -1044,7 +1044,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -1102,7 +1102,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -1159,7 +1159,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -1213,7 +1213,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -1280,7 +1280,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -1347,7 +1347,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             # it.
             if self.toon.hasTrackAccess(track):
                 self.showTrack(track)
-                for level in range(len(Levels[track])):
+                for level in range(len(Levels)):
                     button = self.buttons[track][level]
                     # Make sure we are allowed to use this track, and that
                     # we have some of this item.
@@ -1386,7 +1386,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
             return trackAccess[track] >= (level+1)
 
         curSkill = self.toon.experience.getExp(track)
-        if curSkill < Levels[track][level]:
+        if curSkill < Levels[level]:
             return 0
         else:
             return 1
@@ -1428,7 +1428,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
         curSkill = self.toon.experience.getExp(track)
         # MaxSkill is the default
         retVal = MaxSkill
-        for amount in Levels[track]:
+        for amount in Levels:
             if curSkill < amount:
                 retVal = amount
                 return curSkill, retVal
@@ -1549,14 +1549,14 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
     def hideTrack(self, trackIndex):
         self.trackNameLabels[trackIndex].show()
         self.trackBars[trackIndex].hide()
-        for levelIndex in range(0, len(Levels[trackIndex])):
+        for levelIndex in range(0, len(Levels)):
             self.buttons[trackIndex][levelIndex].hide()
 
     def showTrack(self, trackIndex):
         self.trackNameLabels[trackIndex].show()
         self.trackBars[trackIndex].show()
 
-        for levelIndex in range(0, len(Levels[trackIndex])):
+        for levelIndex in range(0, len(Levels)):
             self.buttons[trackIndex][levelIndex].show()
 
         # Put the next label in the right spot
@@ -1579,7 +1579,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
         #    nextLabel.hide()
         #else:
         #    nextLabel["text"] = str(expVal)
-        #    index = Levels[trackIndex].index(expVal)
+        #    index = Levels.index(expVal)
         #    nextLabel.setPos((-0.31 + index * 0.193), 0, -0.02)
         return
 
@@ -1636,7 +1636,7 @@ class InventoryNew(InventoryBase.InventoryBase, DirectFrame):
 
 
                 # Update the text for each button
-                for level in range(0, len(Levels[track])):
+                for level in range(0, len(Levels)):
                     self.updateButton(track, level)
         elif track != None and level != None:
             self.updateButton(track, level)

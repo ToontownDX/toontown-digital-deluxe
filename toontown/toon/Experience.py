@@ -99,13 +99,13 @@ class Experience:
 
     def makeExpHigh(self):
         for track in range(0, len(Tracks)):
-            self.experience[track] = Levels[track][len(Levels[track]) - 1] - 1
+            self.experience[track] = Levels[len(Levels) - 1] - 1
 
     def makeExpRegular(self):
         import random
         for track in range(0, len(Tracks)):
             rank = random.choice((0,int(random.random() * 1500.0),int(random.random() * 2000.0)))
-            self.experience[track] = Levels[track][len(Levels[track]) - 1] - rank
+            self.experience[track] = Levels[len(Levels) - 1] - rank
 
     def zeroOutExp(self):
         """zeroOutExp(self):
@@ -157,9 +157,9 @@ class Experience:
             track = Tracks.index(track)
 
         level = 0
-        for amount in Levels[track]:
+        for amount in Levels:
             if (self.experience[track] >= amount):
-                level = Levels[track].index(amount)
+                level = Levels.index(amount)
 
         return level
 
@@ -178,8 +178,8 @@ class Experience:
         if curSkill == None:
             curSkill = self.experience[track]
         # The last value is the default
-        retVal = Levels[track][len(Levels[track]) - 1]
-        for amount in Levels[track]:
+        retVal = Levels[len(Levels) - 1]
+        for amount in Levels:
             if curSkill < amount:
                 retVal = amount
                 return retVal
@@ -198,7 +198,7 @@ class Experience:
         while ((curSkill + extraSkill >= nextExpValue) and
                (curSkill < nextExpValue) and
                (not finalGagFlag)):
-            retList.append(Levels[track].index(nextExpValue))
+            retList.append(Levels.index(nextExpValue))
             newNextExpValue = self.getNextExpValue(track, nextExpValue)
             if newNextExpValue == nextExpValue:
                 finalGagFlag = 1

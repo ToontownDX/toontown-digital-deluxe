@@ -371,8 +371,8 @@ class ToonAvatarDetailPanel(DirectFrame):
             # Fill in track if avatar has access
             if self.avatar.hasTrackAccess(track):
                 curExp, nextExp = inventory.getCurAndNextExpValues(track)
-                for item in range(0, len(Levels[track])):
-                    level = Levels[track][item]
+                for item in range(0, len(Levels)):
+                    level = Levels[item]
                     if curExp >= level:
                         numItems = inventory.numItem(track,item)
                         if numItems == 0:

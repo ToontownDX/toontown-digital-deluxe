@@ -28,7 +28,6 @@ class DistributedGagBarrelAI(DistributedBarrelBaseAI.DistributedBarrelBaseAI):
 
             track = self.getGagTrack()
             level = self.getGagLevel()
-            #level = len(Levels[track]) - 1
 
             # only add up to max carry
             maxGags = av.getMaxCarry()

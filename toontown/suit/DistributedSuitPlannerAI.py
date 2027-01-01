@@ -3,7 +3,7 @@ DistributedSuitPlannerAI module:  contains the DistributedSuitPlannerAI
 class which handles management of all suits within a single neighborhood.
 """
 
-from panda3d.core import ConfigVariableDouble, ConfigVariableString, ConfigVariableInt
+from panda3d.core import ConfigVariableBool, ConfigVariableDouble, ConfigVariableString, ConfigVariableInt
 from panda3d.toontown import DNASuitPoint
 from direct.distributed import DistributedObjectAI
 from . import SuitPlannerBase

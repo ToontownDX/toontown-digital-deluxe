@@ -187,7 +187,7 @@ def assignRewards(activeToons, toonSkillPtsGained, suitsKilled, zoneId, helpfulT
 
             uberIndex = ToontownBattleGlobals.LAST_REGULAR_GAG_LEVEL + 1
             exp = getSkillGained(toonSkillPtsGained, toon.doId, i)
-            needed = ToontownBattleGlobals.Levels[i][ToontownBattleGlobals.LAST_REGULAR_GAG_LEVEL + 1] + ToontownBattleGlobals.UberSkill
+            needed = ToontownBattleGlobals.Levels[ToontownBattleGlobals.LAST_REGULAR_GAG_LEVEL + 1] + ToontownBattleGlobals.UberSkill
             #print("Track %s Needed %s Current %s" % (ToontownBattleGlobals.Tracks[i], needed, exp + toon.experience.getExp(i)))
             assert(exp >= 0)
             hasUber = 0
@@ -206,10 +206,9 @@ def assignRewards(activeToons, toonSkillPtsGained, suitsKilled, zoneId, helpfulT
                     #need to hang this and assign it after the toons play their movies
                     #taskMgr.doMethodLater(3.0, toon.inventory.addItem, 'ToT-phrase-reset', extraArgs=[i, uberLevel])
                     toon.inventory.addItem(i, uberLevel)
-                    toon.experience.setExp(i, ToontownBattleGlobals.Levels[i][ToontownBattleGlobals.LAST_REGULAR_GAG_LEVEL + 1])
+                    toon.experience.setExp(i, ToontownBattleGlobals.Levels[ToontownBattleGlobals.LAST_REGULAR_GAG_LEVEL + 1])
                 else:
                     toon.experience.setExp(i, ToontownBattleGlobals.MaxSkill)
-                    pass
                     #print("full not adding ubergag")
             elif (exp > 0):
                 #print("regular exp")

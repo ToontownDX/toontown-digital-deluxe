@@ -1943,7 +1943,7 @@ class DistributedToonAI(DistributedPlayerAI.DistributedPlayerAI,
 
         for track in range(len(ToontownBattleGlobals.Tracks)):
             if not self.hasTrackAccess(track):
-                for level in range(len(ToontownBattleGlobals.Levels[track])):
+                for level in range(len(ToontownBattleGlobals.Levels)):
                     count = self.inventory.inventory[track][level]
                     if count != 0:
                         self.notify.info("Changed avatar %d to throw away %d items in track %d level %d; no access to track." % (self.doId, count, track, level))
@@ -1953,9 +1953,9 @@ class DistributedToonAI(DistributedPlayerAI.DistributedPlayerAI,
                 # We have access to the track; what's the highest
                 # skill level we have access to?
                 curSkill = self.experience.getExp(track)
-                for level in range(len(ToontownBattleGlobals.Levels[track])):
+                for level in range(len(ToontownBattleGlobals.Levels)):
                     count = self.inventory.inventory[track][level]
-                    if curSkill < ToontownBattleGlobals.Levels[track][level]:
+                    if curSkill < ToontownBattleGlobals.Levels[level]:
                         if count != 0:
                             self.notify.info("Changed avatar %d to throw away %d items in track %d level %d; no access to level." % (self.doId, count, track, level))
                             self.inventory.inventory[track][level] = 0

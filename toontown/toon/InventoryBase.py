@@ -26,7 +26,7 @@ class InventoryBase(DirectObject.DirectObject):
             self.inventory = []
             for track in range(0, len(Tracks)):
                 level = []
-                for thisLevel in range(0, len(Levels[track])):
+                for thisLevel in range(0, len(Levels)):
                     level.append(0)
                 self.inventory.append(level)
         else:
@@ -64,7 +64,7 @@ class InventoryBase(DirectObject.DirectObject):
         dataList = self.inventory
         datagram = PyDatagram()
         for track in range(0, len(Tracks)):
-            for level in range(0, len(Levels[track])):
+            for level in range(0, len(Levels)):
                 datagram.addUint8(dataList[track][level])
         dgi = PyDatagramIterator(datagram)
         return dgi.getRemainingBytes()
@@ -78,7 +78,7 @@ class InventoryBase(DirectObject.DirectObject):
         dgi = PyDatagramIterator(dg)
         for track in range(0, len(Tracks)):
             subList = []
-            for level in range(0, len(Levels[track])):
+            for level in range(0, len(Levels)):
                 if dgi.getRemainingSize() > 0:
                     value = dgi.getUint8()
                 else:
@@ -247,7 +247,7 @@ class InventoryBase(DirectObject.DirectObject):
         """
         self.totalProps = 0
         for track in range(0, len(Tracks)):
-            for level in range(0, len(Levels[track])):
+            for level in range(0, len(Levels)):
                 if level <= LAST_REGULAR_GAG_LEVEL:
                     self.totalProps += self.numItem(track, level)
 
@@ -256,7 +256,7 @@ class InventoryBase(DirectObject.DirectObject):
     def countPropsInList(self, invList):
         totalProps = 0
         for track in range(len(Tracks)):
-            for level in range(len(Levels[track])):
+            for level in range(len(Levels)):
                 if level <= LAST_REGULAR_GAG_LEVEL:
                     totalProps += invList[track][level]
         return(totalProps)
@@ -279,7 +279,7 @@ class InventoryBase(DirectObject.DirectObject):
         attempt to delete items, to prevent cheating.
         """
         for track in range(len(Tracks)):
-            for level in range(len(Levels[track])):
+            for level in range(len(Levels)):
                 self.inventory[track][level] = min(self.inventory[track][level],
                                                    newInventory[track][level])
 
@@ -293,7 +293,7 @@ class InventoryBase(DirectObject.DirectObject):
         else:
             tempInv = newInventory
         for track in range(len(Tracks)):
-            for level in range(len(Levels[track])):
+            for level in range(len(Levels)):
                 #print("Track: %s Level: %s" % (track, level))
                 if tempInv[track][level] > self.getMax(track, level):
                     #print("invalid norm %s" % (tempInv[track][level] ))
@@ -370,7 +370,7 @@ class InventoryBase(DirectObject.DirectObject):
         # First, add at least one gag at each level.
         for track in range(len(Tracks)):
             if self.toon.hasTrackAccess(track):
-                for level in range (len(Levels[track])):
+                for level in range (len(Levels)):
                     if ((level <= LAST_REGULAR_GAG_LEVEL) or (not filterUberGags)):
                         self.addItem(track, level)
 
@@ -382,7 +382,7 @@ class InventoryBase(DirectObject.DirectObject):
 
             for track in range(len(Tracks)):
                 if self.toon.hasTrackAccess(track):
-                    level = len(Levels[track]) - 1
+                    level = len(Levels) - 1
                     if level > LAST_REGULAR_GAG_LEVEL and filterUberGags:
                         level = LAST_REGULAR_GAG_LEVEL
                     result = self.addItem(track, level)
@@ -434,7 +434,7 @@ class InventoryBase(DirectObject.DirectObject):
         #uber gags are excluded from this prop reset
         """
         for track in range(len(Tracks)):
-            for level in range(UBER_GAG_LEVEL_INDEX):# (len(Levels[track])):
+            for level in range(UBER_GAG_LEVEL_INDEX):# (len(Levels)):
                 self.inventory[track][level] = 0
             if killUber:
                self.inventory[track][UBER_GAG_LEVEL_INDEX] = 0
