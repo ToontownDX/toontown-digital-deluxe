@@ -17,6 +17,7 @@ from direct.gui import DirectGuiGlobals
 from panda3d.core import BitMask32, CollisionHandler, CollisionHandlerEvent, \
     CollisionNode, CollisionSphere, ConfigVariableBool, ConfigVariableDouble, \
     ConfigVariableInt, ConfigVariableString, NodePath, Point3, TextNode, VBase4, Vec2, Vec3, Vec4
+from panda3d.otp import WhisperPopup
 
 from otp.avatar import LocalAvatar, PositionExaminer
 from otp.login import LeaveToPayDialog
