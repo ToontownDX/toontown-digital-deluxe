@@ -4,7 +4,7 @@ class which handles management of all suits within a single neighborhood.
 """
 
 from panda3d.core import ConfigVariableBool, ConfigVariableDouble, ConfigVariableString, ConfigVariableInt
-from panda3d.toontown import DNASuitPoint
+from panda3d.toontown import DNASuitPoint, SuitLeg
 from direct.distributed import DistributedObjectAI
 from . import SuitPlannerBase
 from . import DistributedSuitAI
@@ -727,7 +727,7 @@ class DistributedSuitPlannerAI(DistributedObjectAI.DistributedObjectAI,
 
         for p in self.frontdoorPointList:
             blockNumber = p.getLandmarkBuildingIndex()
-            if p < 0:
+            if p.getPointType() < 0:
                 self.notify.warning("No landmark building for (%s) in zone %d" % (repr(p), self.zoneId))
 
             elif blockNumber in self.buildingFrontDoors:
@@ -738,7 +738,7 @@ class DistributedSuitPlannerAI(DistributedObjectAI.DistributedObjectAI,
 
         for p in self.sidedoorPointList:
             blockNumber = p.getLandmarkBuildingIndex()
-            if p < 0:
+            if p.getPointType() < 0:
                 self.notify.warning("No landmark building for (%s) in zone %d" % (repr(p), self.zoneId))
 
             elif blockNumber in self.buildingSideDoors:

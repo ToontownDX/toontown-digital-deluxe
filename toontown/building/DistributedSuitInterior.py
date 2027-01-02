@@ -1,5 +1,6 @@
 """ DistributedSuitInterior module"""
 
+from panda3d.core import Point3
 from direct.interval.IntervalGlobal import *
 from direct.distributed.ClockDelta import *
 from .ElevatorConstants import *
@@ -9,7 +10,6 @@ from toontown.toonbase import ToontownBattleGlobals, ToontownGlobals
 from direct.directnotify import DirectNotifyGlobal
 from direct.fsm import ClassicFSM, State
 from direct.distributed import DistributedObject
-from toontown.battle import BattleBase
 from toontown.hood import ZoneUtil
 
 class DistributedSuitInterior(DistributedObject.DistributedObject):
