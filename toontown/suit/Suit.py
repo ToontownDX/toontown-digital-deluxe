@@ -549,16 +549,6 @@ class Suit(Avatar.Avatar):
                     Vec4(1, 0.5, 0.25, 0.5),
                     Vec4(1, 0.25, 0.25, 0.5),
                     Vec4(0.3, 0.3, 0.3, 0))
-    medallionColors = {
-        # Corporate
-        'c' : Vec4(0.863, 0.776, 0.769, 1.000),
-        # Sales
-        's' : Vec4(0.843, 0.745, 0.745, 1.000),
-        # Legal
-        'l' : Vec4(0.749, 0.776, 0.824, 1.000),
-        # Marketing
-        'm' : Vec4(0.749, 0.769, 0.749, 1.000),
-        }
 
     def __init__(self):
         try:
@@ -1105,7 +1095,6 @@ class Suit(Avatar.Avatar):
         self.corpMedallion.setPosHprScale(0.02, 0.05, 0.04,
                                           180.00, 0.00, 0.00,
                                           0.51, 0.51, 0.51)
-        self.corpMedallion.setColor(self.medallionColors[dept])
         icons.removeNode()
 
     def generateHealthBar(self):

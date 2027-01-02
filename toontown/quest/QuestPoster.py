@@ -581,8 +581,6 @@ class QuestPoster(DirectFrame):
                         elif (holder == 'm'):
                             icon = cogIcons.find('**/MoneyIcon')
                         rIconGeom = icon.copyTo(hidden)
-                        rIconGeom.setColor(
-                            Suit.Suit.medallionColors[holder])
                         rIconGeomScale = 0.12
                         cogIcons.removeNode()
                     elif (holderType == 'level'):
@@ -1046,7 +1044,6 @@ class QuestPoster(DirectFrame):
                 elif dept == 'm':
                     icon = cogIcons.find('**/MoneyIcon')
                 lIconGeom = icon.copyTo(hidden)
-                lIconGeom.setColor(Suit.Suit.medallionColors[dept])
                 cogIcons.removeNode()
             elif (quest.getType() == Quests.CogQuest):
                 # Show a suit head, or generic cog icon
@@ -1107,7 +1104,6 @@ class QuestPoster(DirectFrame):
                 elif dept == 'm':
                     icon = cogIcons.find('**/MoneyIcon')
                 lIconGeom = icon.copyTo(hidden)
-                lIconGeom.setColor(Suit.Suit.medallionColors[dept])
                 cogIcons.removeNode()
             elif (quest.getType() == Quests.SkelecogQuest):
                 # Show a skelecog head

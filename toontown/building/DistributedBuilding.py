@@ -521,8 +521,6 @@ class DistributedBuilding(DistributedObject.DistributedObject):
                 corpIcon = cogIcons.find('**/MoneyIcon').copyTo(self.cab)
             corpIcon.setPos(0,6.79,6.8)
             corpIcon.setScale(3)
-            from toontown.suit import Suit
-            corpIcon.setColor(Suit.Suit.medallionColors[dept])
             cogIcons.removeNode()
 
         self.leftDoor = self.elevatorModel.find("**/left-door")
