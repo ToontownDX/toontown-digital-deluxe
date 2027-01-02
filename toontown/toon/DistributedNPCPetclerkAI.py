@@ -131,8 +131,8 @@ class DistributedNPCPetclerkAI(DistributedNPCToonBaseAI):
                 self.notify.warning("somebody called petAdopted on a non-existent pet! avId: %s" % avId)
                 return
             cost = PetUtil.getPetCostFromSeed(self.petSeeds[petNum], zoneId)
-            if cost > av.getTotalMoney():
-                #houston, we have a problem
+            if cost > av.getMoney():
+                # houston, we have a problem
                 self.air.writeServerEvent('suspicious', avId, "DistributedNPCPetshopAI.petAdopted and toon doesn't have enough money!")
                 self.notify.warning("somebody called petAdopted and didn't have enough money to adopt! avId: %s" % avId)
                 return
@@ -147,10 +147,7 @@ class DistributedNPCPetclerkAI(DistributedNPCToonBaseAI):
             self.transactionType = "adopt"
 
             #deduct the money from the toon's account
-            bankPrice = min(av.getBankMoney(), cost)
-            walletPrice = cost - bankPrice
-            av.b_setBankMoney(av.getBankMoney() - bankPrice)
-            av.b_setMoney(av.getMoney() - walletPrice)
+            av.b_setMoney(av.getMoney() - cost)
         else:
             # perhaps the avatar got disconnected, just leave the fish
             # in his tank and let him resell them next time

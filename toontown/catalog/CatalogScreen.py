@@ -92,7 +92,6 @@ class CatalogScreen(DirectFrame):
         self.accept("CatalogItemPurchaseRequest", self.__handlePurchaseRequest)
         self.accept("CatalogItemGiftPurchaseRequest", self.__handleGiftPurchaseRequest)
         self.accept(localAvatar.uniqueName("moneyChange"), self.__moneyChange)
-        self.accept(localAvatar.uniqueName("bankMoneyChange"), self.__bankMoneyChange)
         deliveryText = "setDeliverySchedule-%s" % (base.localAvatar.doId)
         self.accept(deliveryText, self.remoteUpdate)
 
@@ -119,7 +118,6 @@ class CatalogScreen(DirectFrame):
         self.ignore("DeliveryManagerAck")
         taskMgr.remove("ackTimeOut")
         self.ignore(localAvatar.uniqueName("moneyChange"))
-        self.ignore(localAvatar.uniqueName("bankMoneyChange"))
         deliveryText = "setDeliverySchedule-%s" % (base.localAvatar.doId)
         self.ignore(deliveryText)
         # Show the world once again
@@ -858,8 +856,7 @@ class CatalogScreen(DirectFrame):
         self.beanBank = DirectLabel(
             self, relief = None,
             image = guiItems.find('**/bean_bank'),
-            text = str(base.localAvatar.getMoney() +
-                       base.localAvatar.getBankMoney()),
+            text = str(base.localAvatar.getMoney()),
             text_align = TextNode.ARight,
             text_scale = 0.11,
             text_fg = (0.95, 0.95, 0, 1),
@@ -1131,7 +1128,7 @@ class CatalogScreen(DirectFrame):
                 self.__giftToggle()
         # Update amount in jellybean bank if the catalog is still open
         if hasattr(self, "beanBank"):
-            self.beanBank['text'] = str(base.localAvatar.getTotalMoney())
+            self.beanBank['text'] = str(base.localAvatar.getMoney())
             # call this when toon's money count changes to update the buy buttons
             #print lock
             if lock == 0:
@@ -1240,13 +1237,6 @@ class CatalogScreen(DirectFrame):
         else:
             self.update(0)
         #print ("__moneyChange")
-
-    def __bankMoneyChange(self, bankMoney):
-        if self.gifting > 0:
-            self.update(1)
-        else:
-            self.update(0)
-        #print ("__bankMoneyChange")
 
     def checkFamily(self, doId):
         test = 0

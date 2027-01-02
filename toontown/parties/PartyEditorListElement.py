@@ -189,7 +189,7 @@ class PartyEditorListElement(DirectButton):
 
         # Then check to see if they can afford it given the current state of
         # the party they are planning.
-        if infoDict[self.id]["cost"] > self.partyEditor.partyPlanner.totalMoney - self.partyEditor.partyPlanner.totalCost:
+        if infoDict[self.id]["cost"] > self.partyEditor.partyPlanner.money - self.partyEditor.partyPlanner.totalCost:
             self.setTooExpensive(True)
             tooExpensive = True
         else:

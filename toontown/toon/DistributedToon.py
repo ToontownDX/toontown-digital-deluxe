@@ -172,9 +172,7 @@ class DistributedToon(DistributedPlayer.DistributedPlayer,
 
         # This wasn't getting set before it was getting used - SP
         self.money = 0
-        self.bankMoney = 0
         self.maxMoney = 0
-        self.maxBankMoney = 0
 
         self.petId = 0
         self.bPetTutorialDone = False
@@ -1777,27 +1775,6 @@ class DistributedToon(DistributedPlayer.DistributedPlayer,
 
     def getMoney(self):
         return self.money
-
-    ### setMaxBankMoney ###
-
-    def setMaxBankMoney(self, maxMoney):
-        self.maxBankMoney = maxMoney
-
-    def getMaxBankMoney(self):
-        return self.maxBankMoney
-
-    ### setBankMoney ###
-
-    def setBankMoney(self, money):
-        self.bankMoney = money
-        messenger.send(self.uniqueName("bankMoneyChange"), [self.bankMoney])
-
-    def getBankMoney(self):
-        return self.bankMoney
-
-    def getTotalMoney(self):
-        return self.getBankMoney() + self.getMoney()
-
 
     ### Tossing a pie (used in final Boss Battle sequence)
 

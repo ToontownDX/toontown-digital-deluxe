@@ -107,7 +107,6 @@ class DistributedToonAI(DistributedPlayerAI.DistributedPlayerAI,
         self.fishingTrophies = []
         self.trackArray = []
         self.emoteAccess = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
-        self.maxBankMoney = 1000
         self.gardenSpecials = []#[(0,2), (1,2), (2,2), (3,2)]
 
         self.houseId = 0
@@ -2554,38 +2553,20 @@ class DistributedToonAI(DistributedPlayerAI.DistributedPlayerAI,
         return self.maxMoney
 
     def addMoney(self, deltaMoney):
-        # Add money to you wallet, and let the rest overflow into the bank
-        # if money goes above max, deposit the rest into the bank
+        # Add money to your wallet
+        # If the wallet is too small, just make the excess
+        # money vanish
         money = deltaMoney + self.money
         pocketMoney = min(money, self.maxMoney)
         # update wallet
         self.b_setMoney(pocketMoney)
-        # update bank
-        overflowMoney = money-self.maxMoney
-        if overflowMoney > 0:
-            bankMoney = self.bankMoney + overflowMoney
-            self.b_setBankMoney(bankMoney)
 
     def takeMoney(self, deltaMoney, bUseBank = True):
-        # Take money from your wallet first, then from your bank
-        # if the bool is set
-
-        #do sanity checks
-        totalMoney = self.money
-        if bUseBank:
-            totalMoney += self.bankMoney
-
-        if (deltaMoney > totalMoney):
-            self.notify.warning("Not enough money! AvId: %s Has:%s Charged:%s" % (self.doId, totalMoney, deltaMoney))
+        if (deltaMoney > self.money):
+            self.notify.warning("Not enough money! AvId: %s Has:%s Charged:%s" % (self.doId, self.money, deltaMoney))
             return False
 
-        #withdraw funds
-        if (bUseBank and (deltaMoney > self.money)):
-            self.b_setBankMoney(self.bankMoney - (deltaMoney - self.money))
-            self.b_setMoney(0)
-        else:
-            self.b_setMoney(self.money - deltaMoney)
-
+        self.b_setMoney(self.money - deltaMoney)
         return True
 
     def b_setMoney(self, money):
@@ -2606,38 +2587,6 @@ class DistributedToonAI(DistributedPlayerAI.DistributedPlayerAI,
 
     def getMoney(self):
         return self.money
-
-    def getTotalMoney(self):
-        return (self.money + self.bankMoney)
-
-    def b_setMaxBankMoney(self, maxMoney):
-        self.d_setMaxBankMoney(maxMoney)
-        self.setMaxBankMoney(maxMoney)
-
-    def d_setMaxBankMoney(self, maxMoney):
-        self.sendUpdate("setMaxBankMoney", [maxMoney])
-
-    def setMaxBankMoney(self, maxMoney):
-        self.maxBankMoney = maxMoney
-
-    def getMaxBankMoney(self):
-        return self.maxBankMoney
-
-    def b_setBankMoney(self, money):
-        # SDN: if bank is too small, just make the excess
-        # money vanish (for now)
-        bankMoney = min(money, self.maxBankMoney)
-        self.setBankMoney(bankMoney)
-        self.d_setBankMoney(bankMoney)
-
-    def d_setBankMoney(self, money):
-        self.sendUpdate("setBankMoney", [money])
-
-    def setBankMoney(self, money):
-        self.bankMoney = money
-
-    def getBankMoney(self):
-        return self.bankMoney
 
     def tossPie(self, x, y, z, h, p, r, sequence, power, timestamp32):
         if not self.validate(

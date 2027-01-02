@@ -963,11 +963,9 @@ from toontown.building import DistributedCJElevator/AI
 from toontown.building import DistributedBBElevator/AI
 from toontown.building import DistributedBoardingParty/AI
 from toontown.building import DistributedTutorialInterior/AI
-from toontown.estate import DistributedBankMgr/AI
 from toontown.estate import DistributedMailbox/AI
 from toontown.estate import DistributedFurnitureManager/AI
 from toontown.estate import DistributedFurnitureItem/AI
-from toontown.estate import DistributedBank/AI
 from toontown.estate import DistributedCloset/AI
 // TODO (parity): accessory trunks
 //from toontown.estate import DistributedTrunk/AI
@@ -1354,9 +1352,7 @@ typedef int16 pair16[2];
 
 dclass DistributedToon: DistributedPlayer {
   setDNAString(blob) required broadcast ownrecv db;
-  setMaxBankMoney(int16 = 1000) required broadcast ownrecv db;
-  setBankMoney(int16 = 0) required broadcast ownrecv db;
-  setMaxMoney(int16 = 40) required broadcast ownrecv db;
+  setMaxMoney(int16 = 1600) required broadcast ownrecv db;
   setMoney(int16 = 0) required broadcast ownrecv db;
   setMaxHp(int16 = 15) required broadcast ownrecv db;
   setHp(int16 = 15) required broadcast ownrecv db;
@@ -3770,11 +3766,6 @@ dclass DistributedTutorialInterior: DistributedObject {
   setTutorialNpcId(uint32 npcId) required broadcast ram;
 };
 
-dclass DistributedBankMgr: DistributedObject {
-  // A positive amount indicates a deposit to the bank
-  transferMoney(int16 amount) airecv clsend;       //safe, checks identity and writes suspicous activity
-}
-
 dclass DistributedMailbox: DistributedObject {
   setHouseId(uint32 houseId) required broadcast ram;
   setHousePos(uint8 housePosInd) required broadcast ram;
@@ -3857,17 +3848,6 @@ dclass DistributedFurnitureItem: DistributedSmoothNode {
    // Sent by the AI to tell clients what mode the furniture is in
    // Includes the avId of current director
    setMode(uint8 mode, uint32 avId) required broadcast ram;
-};
-
-dclass DistributedBank: DistributedFurnitureItem {
-  // These let the server know when toons show up and leave
-  avatarEnter() airecv clsend;     // appears safe
-  // Free an avatar that is requesting interaction, but needs to be denied
-  freeAvatar();
-  // Maintain distributed state on the bank
-  setMovie(uint8 mode, uint32 avId, int16 timestamp) broadcast ram;
-  // A positive amount indicates a deposit to the bank
-  transferMoney(int16 amount) airecv clsend;       //safe, checks identity and writes suspicous activity
 };
 
 dclass DistributedCloset: DistributedFurnitureItem {

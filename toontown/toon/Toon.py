@@ -260,7 +260,6 @@ Phase5_5AnimList = (
     ("takePhone", "takePhone"),
     ("phoneNeutral", "phoneNeutral"),
     ("phoneBack", "phoneBack"),
-    ("bank", "jellybeanJar"),
     ("callPet", "callPet"),
     ("feedPet", "feedPet"),
     ("start-dig", "into_dig"),
@@ -834,8 +833,6 @@ class Toon(Avatar.Avatar, ToonHead):
         self.isDisguised = 0
 
         self.defaultColorScale = None
-
-        self.jar = None
 
         self.setTag('pieCode', str(ToontownGlobals.PieCodeToon))
 
@@ -1682,29 +1679,6 @@ class Toon(Avatar.Avatar, ToonHead):
         if (not self.wake):
             self.wake = Wake.Wake(render, self)
         return self.wake
-
-    def getJar(self):
-        """
-        Returns the jar object associated with this toon.  Creates it
-        if it has not yet been created.
-        """
-        if not self.jar:
-            self.jar = loader.loadModel("phase_5.5/models/estate/jellybeanJar")
-            # make it line up with the hands a little better
-            self.jar.setP(290.0)
-            self.jar.setY(0.5)
-            self.jar.setZ(0.5)
-            # scale so it's invisible
-            self.jar.setScale(0.0)
-        return self.jar
-
-    def removeJar(self):
-        """
-        If it exists, remove the jar object associated with this toon.
-        """
-        if self.jar:
-            self.jar.removeNode()
-            self.jar = None
 
 
     def setSpeed(self, forwardSpeed, rotateSpeed):

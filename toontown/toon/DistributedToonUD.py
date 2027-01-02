@@ -74,15 +74,6 @@ class DistributedToonUD(DistributedObjectUD):
     def getMoney(self):
         return self.money
 
-    def getTotalMoney(self):
-        return (self.money + self.bankMoney)
-
-    def setBankMoney(self, money):
-        self.bankMoney = money
-
-    def getBankMoney(self):
-        return self.bankMoney
-
     def setMailboxContents(self, mailboxContents):
         self.notify.debug("Setting mailboxContents to %s." % (mailboxContents))
         self.mailboxContents = CatalogItemList.CatalogItemList(mailboxContents, store = CatalogItem.Customization)

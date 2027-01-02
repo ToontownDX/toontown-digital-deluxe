@@ -26,7 +26,7 @@ class QuestRewardCounter:
     def reset(self):
         self.maxHp = 15
         self.maxCarry = 20
-        self.maxMoney = 40
+        self.maxMoney = 1600
         self.questCarryLimit = 1
         self.teleportAccess = []
         self.trackAccess = [0, 0, 0, 0, 1, 1, 0]

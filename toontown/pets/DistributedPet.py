@@ -662,7 +662,7 @@ class DistributedPet(DistributedSmoothNode.DistributedSmoothNode,
         if (mode == PetConstants.PET_MOVIE_FEED):
             assert(self.notify.debug('PET_MOVIE_FEED'))
             # the jellybean has already been taken
-            #assert(av.getTotalMoney() >= PetConstants.FEED_AMOUNT)
+            #assert(av.getMoney() >= PetConstants.FEED_AMOUNT)
 
             # Load the Jellybean
             self.bean = loader.loadModel("phase_4/models/props/jellybean4")

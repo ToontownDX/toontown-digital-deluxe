@@ -270,7 +270,7 @@ class PartyEditor(FSM,DirectObject):
         else:
             self.partyPlanner.setNextButtonState(enabled=False)
         self.partyPlanner.totalCost = newCost
-        self.partyPlanner.beanBank["text"] = str(int(self.partyPlanner.totalMoney - self.partyPlanner.totalCost))
+        self.partyPlanner.beanBank["text"] = str(int(self.partyPlanner.money - self.partyPlanner.totalCost))
 
     def exitIdle(self):
         PartyEditor.notify.debug("Exit Idle")

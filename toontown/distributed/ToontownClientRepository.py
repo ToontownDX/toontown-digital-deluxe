@@ -100,7 +100,6 @@ class ToontownClientRepository(OTPClientRepository.OTPClientRepository):
         self.friendManager = None
         self.speedchatRelay = None
         self.trophyManager = None
-        self.bankManager = None
         self.catalogManager = None
         self.welcomeValleyManager = None
         self.newsManager = None
@@ -1002,7 +1001,7 @@ class ToontownClientRepository(OTPClientRepository.OTPClientRepository):
                 'MagicWordManager', 'TimeManager', 'DistributedDistrict',
                 'FriendManager', 'NewsManager', 'ToontownMagicWordManager',
                 'WelcomeValleyManager', 'DistributedTrophyMgr', 'CatalogManager',
-                'DistributedBankMgr', 'EstateManager', 'RaceManager',
+                'EstateManager', 'RaceManager',
                 'SafeZoneManager', 'DeleteManager', 'TutorialManager',
                 'ToontownDistrict', 'DistributedDeliveryManager', 'DistributedPartyManager',
                 'AvatarFriendsManager', 'InGameNewsMgr', 'TTCodeRedemptionMgr')

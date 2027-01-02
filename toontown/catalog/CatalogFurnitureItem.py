@@ -10,14 +10,13 @@ FTBasePrice = 3
 FTFlags = 4
 FTScale = 5
 
-FLBank     = 0x0001
-FLCloset   = 0x0002
-FLRug      = 0x0004
-FLPainting = 0x0008
-FLOnTable  = 0x0010
-FLIsTable  = 0x0020
-FLPhone    = 0x0040
-FLBillboard = 0x0080
+FLCloset   = 0x0001
+FLRug      = 0x0002
+FLPainting = 0x0004
+FLOnTable  = 0x0008
+FLIsTable  = 0x0010
+FLPhone    = 0x0020
+FLBillboard = 0x0040
 
 # this is essentially the same as HouseGlobals.houseColors2 with the addition of alpha = 1
 furnitureColors = [
@@ -38,20 +37,6 @@ woodColors = [
     (0.5451, 0.4118, 0.4118, 1.0), # rosey brown
     ]
 
-
-# This table maps the various bank ID's to the amount of jellybeans
-# they hold.
-BankToMoney = {
-    1300 : 1000,
-    1310 : 2500,
-    1320 : 5000,
-    1330 : 7500,
-    1340 : 10000,
-    }
-MoneyToBank = {}
-for bankId, maxMoney in list(BankToMoney.items()):
-    MoneyToBank[maxMoney] = bankId
-MaxBankId = 1340
 
 # This table maps the various closet ID's to the amount of clothes
 # they hold.
@@ -577,27 +562,11 @@ FurnitureTypes = {
             220, FLIsTable),
 
 
-    ## IN GAME INTERFACE DEVICES ##
-    # Jellybean Bank, 1000 beans - Initial Furniture
+    # Jellybean Bank - Initial Furniture
     1300 : ("phase_5.5/models/estate/jellybeanBank",
-            None, None, 0, FLBank, 0.75),
+            None, None, 550),
 
-    # Jellybean Bank, 2500 beans - Series 1
-    1310 : ("phase_5.5/models/estate/jellybeanBank",
-            None, None, 400, FLBank, 1.0),
-
-    # Jellybean Bank, 5000 beans - Series 1
-    1320 : ("phase_5.5/models/estate/jellybeanBank",
-            None, None, 800, FLBank, 1.125),
-
-    # Jellybean Bank, 7500 beans - Series 1
-    1330 : ("phase_5.5/models/estate/jellybeanBank",
-            None, None, 1600, FLBank, 1.25),
-
-    # Jellybean Bank, 10000 beans - Series 1
-    1340 : ("phase_5.5/models/estate/jellybeanBank",
-            None, None, 3200, FLBank, 1.5),
-
+    ## IN GAME INTERFACE DEVICES ##
     # Phone - Initial Furniture
     1399 : ("phase_5.5/models/estate/prop_phone-mod",
             None, None, 0, FLPhone),
@@ -835,7 +804,7 @@ class CatalogFurnitureItem(CatalogAtticItem.CatalogAtticItem):
         # Returns true if an item of this type will, when purchased,
         # replace an existing item of the same type, or false if items
         # accumulate.
-        return (self.getFlags() & (FLCloset | FLBank)) != 0
+        return (self.getFlags() & (FLCloset)) != 0
 
     def hasExisting(self):
         # If replacesExisting returns true, this returns true if an
@@ -843,7 +812,7 @@ class CatalogFurnitureItem(CatalogAtticItem.CatalogAtticItem):
         # otherwise.  If replacesExisting returns false, this is
         # undefined.
 
-        # We always have a closet and bank.
+        # We always have a closet.
         return 1
 
     def getYourOldDesc(self):
@@ -853,8 +822,6 @@ class CatalogFurnitureItem(CatalogAtticItem.CatalogAtticItem):
 
         if (self.getFlags() & FLCloset):
             return TTLocalizer.FurnitureYourOldCloset
-        elif (self.getFlags() & FLBank):
-            return TTLocalizer.FurnitureYourOldBank
         else:
             return None
 
@@ -875,12 +842,7 @@ class CatalogFurnitureItem(CatalogAtticItem.CatalogAtticItem):
     def isDeletable(self):
         # Returns true if the item can be deleted from the attic,
         # false otherwise.
-        return (self.getFlags() & (FLBank | FLCloset | FLPhone)) == 0
-
-    def getMaxBankMoney(self):
-        # This special method is only defined for bank type items,
-        # and returns the capacity of the bank in jellybeans.
-        return BankToMoney.get(self.furnitureType)
+        return (self.getFlags() & (FLCloset | FLPhone)) == 0
 
     def getMaxClothes(self):
         # This special method is only defined for wardrobe type items,
@@ -900,16 +862,6 @@ class CatalogFurnitureItem(CatalogAtticItem.CatalogAtticItem):
     def reachedPurchaseLimit(self, avatar):
         # Returns true if the item cannot be bought because the avatar
         # has already bought his limit on this item.
-        if self.getFlags() & FLBank:
-            # No point in buying an equal or smaller bank.
-            if self.getMaxBankMoney() <= avatar.getMaxBankMoney():
-                return 1
-
-            # Also if this particular bank is on order, we don't need
-            # another one.
-            if self in avatar.onOrder or self in avatar.mailboxContents:
-                return 1
-
         if self.getFlags() & FLCloset:
             # No point in buying an equal or smaller wardrobe.
             if self.getMaxClothes() <= avatar.getMaxClothes():
@@ -947,7 +899,7 @@ class CatalogFurnitureItem(CatalogAtticItem.CatalogAtticItem):
             return 0
 
     def isGift(self):
-        if self.getFlags() & (FLCloset | FLBank):
+        if self.getFlags() & (FLCloset):
             return 0
         else:
             return 1
@@ -960,11 +912,6 @@ class CatalogFurnitureItem(CatalogAtticItem.CatalogAtticItem):
         self.giftTag = None
         if retcode >= 0:
             house.addAtticItem(self)
-            if (self.getFlags() & FLBank):
-                # A special case: if we just bought a new bank, change
-                # our maximum bank money accordingly.  This property
-                # is stored on the toon.
-                avatar.b_setMaxBankMoney(self.getMaxBankMoney())
             if (self.getFlags() & FLCloset):
                 # Another special case: if we just bought a new
                 # wardrobe, change our maximum clothing items
@@ -1066,33 +1013,6 @@ class CatalogFurnitureItem(CatalogAtticItem.CatalogAtticItem):
         if FurnitureTypes[self.furnitureType][FTColorOptions]:
             if store & CatalogItem.Customization:
                 dg.addUint8(self.colorOption)
-
-
-def nextAvailableBank(avatar, duplicateItems):
-    bankId = MoneyToBank.get(avatar.getMaxBankMoney())
-    if bankId == None or bankId == MaxBankId:
-        # No more banks for this avatar.
-        return None
-
-    bankId += 10
-    item = CatalogFurnitureItem(bankId)
-
-    # But if this bank is already on order, don't offer the same bank
-    # again.  Skip to the next one instead.
-    while item in avatar.onOrder or \
-          item in avatar.mailboxContents:
-        bankId += 10
-        if bankId > MaxBankId:
-            return None
-        item = CatalogFurnitureItem(bankId)
-
-    return item
-
-def getAllBanks():
-    list = []
-    for bankId in list(BankToMoney.keys()):
-        list.append(CatalogFurnitureItem(bankId))
-    return list
 
 def nextAvailableCloset(avatar, duplicateItems):
     # detemine which closet index in the tuple to use

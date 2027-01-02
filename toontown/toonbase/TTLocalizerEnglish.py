@@ -1686,7 +1686,7 @@ QuestDialogDict = {
 
     # The Countess can't concentrate on counting her sheep with all
     # these Cogs around. Clean up a bit and she'll reward you handsomely.
-    # Reward: MaxMoneyReward 705 - 150 jellybeans
+    # Reward: MaxMoneyReward 705 - 6000 jellybeans
     6241 : { QUEST : "The Countess has been looking everywhere for you! Please pay her a visit so she'll stop calling._where_",
              },
     6242 : { GREETING : "",
@@ -7988,7 +7988,6 @@ NametagAction = "Action Name Tag"
 NametagFrilly = "Frilly Name Tag"
 
 FurnitureYourOldCloset = "your old wardrobe"
-FurnitureYourOldBank = "your old bank"
 
 # How to put quotation marks around chat items--don't translate yet.
 ChatItemQuotes = '"%s"'
@@ -8086,11 +8085,7 @@ FurnitureNames = {
   1240 : "Snorkeler's Table",
   1250 : "Cookie Table",
   1260 : "Bedroom Table",
-  1300 : "1000 Bean Bank",
-  1310 : "2500 Bean Bank",
-  1320 : "5000 Bean Bank",
-  1330 : "7500 Bean Bank",
-  1340 : "10000 Bean Bank",
+  1300 : "Bean Bank",
   1399 : "Telephone",
   1400 : "Cezanne Toon",
   1410 : "Flowers",
@@ -8230,11 +8225,7 @@ AwardManagerFurnitureNames = {
   1240 : "Snorkeler's Table",
   1250 : "Cookie Table",
   1260 : "Bedroom Table",
-  1300 : "1000 Bean Bank",
-  1310 : "2500 Bean Bank",
-  1320 : "5000 Bean Bank",
-  1330 : "7500 Bean Bank",
-  1340 : "10000 Bean Bank",
+  1300 : "Bean Bank",
   1399 : "Telephone",
   1400 : "Cezanne Toon",
   1410 : "Flowers",
@@ -8581,7 +8572,6 @@ HDReturnVerify = "Return this item to the attic?"
 HDReturnFromTrashVerify = "Return this item to the attic from the trash?"
 HDDeleteItem = "Click OK to send this item to the trash, or Cancel to keep it."
 HDNonDeletableItem = "You can't delete items of this type!"
-HDNonDeletableBank = "You can't delete your bank!"
 HDNonDeletableCloset = "You can't delete your wardrobe!"
 HDNonDeletablePhone = "You can't delete your phone!"
 HDNonDeletableNotOwner = "You can't delete %s's things!"
@@ -9981,14 +9971,6 @@ EstateTargetGameEnd = "The Toon-up Target game is now over..."
 
 # DistributedHouse.py
 AvatarsHouse = "%s\n House"
-
-# BankGui.py
-BankGuiCancel = lCancel
-BankGuiOk = lOK
-
-# DistributedBank.py
-DistributedBankNoOwner = "Sorry, this is not your bank."
-DistributedBankNotOwner = "Sorry, this is not your bank."
 
 # FishSellGui.py
 FishGuiCancel = lCancel

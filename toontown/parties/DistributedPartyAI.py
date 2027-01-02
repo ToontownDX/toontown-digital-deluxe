@@ -214,11 +214,11 @@ class DistributedPartyAI(DistributedObjectAI):
                     self.b_setHostName(toonName)
 
         self.sendUpdate("setAvIdsAtParty", [self.air.partyManager.zoneIdToGuestAvIds[self.zoneId]])
-        totalMoney = -1
+        money = -1
         av = simbase.air.doId2do.get(avId)
         if av:
-            totalMoney = av.getTotalMoney()
-        self.air.writeServerEvent("party_enter",self.partyInfo.partyId, "%d|%d" % (avId,totalMoney))
+            money = av.getMoney()
+        self.air.writeServerEvent("party_enter",self.partyInfo.partyId, "%d|%d" % (avId,money))
 
     def initPartyData(self):
         pass

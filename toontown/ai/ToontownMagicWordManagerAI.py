@@ -80,11 +80,9 @@ class ToontownMagicWordManagerAI(MagicWordManagerAI.MagicWordManagerAI):
 
         elif word == "~rich":
             av.b_setMoney(av.maxMoney)
-            av.b_setBankMoney(av.maxBankMoney)
             self.notify.debug(av.name + " is now rich")
         elif word == "~poor":
             av.b_setMoney(0)
-            av.b_setBankMoney(0)
             self.notify.debug(av.name + " is now poor")
         elif wordIs("~jelly"):
             args = word.split()
@@ -95,23 +93,6 @@ class ToontownMagicWordManagerAI(MagicWordManagerAI.MagicWordManagerAI):
                 av.b_setMoney(min(count, av.getMaxMoney()))
             else:
                 av.b_setMoney(av.getMaxMoney())
-        elif wordIs("~bank"):
-            args = word.split()
-            if len(args) > 1:
-                count = int(args[1])
-                av.b_setBankMoney(count)
-            else:
-                av.b_setBankMoney(av.getMaxBankMoney())
-        elif wordIs("~maxBankMoney"):
-            args = word.split()
-            if len(args) > 1:
-                count = int(args[1])
-                av.b_setMaxBankMoney(count)
-                response = "Max bank money set to %s" % (av.getMaxBankMoney())
-                self.down_setMagicWordResponse(senderId, response)
-            else:
-                response = "Max bank money is %s" % (av.getMaxBankMoney())
-                self.down_setMagicWordResponse(senderId, response)
 
         elif wordIs("~pie"):
             # Give ourselves a pie.  Or four.
@@ -1526,7 +1507,6 @@ class ToontownMagicWordManagerAI(MagicWordManagerAI.MagicWordManagerAI):
                 if enable:
                     state = 'ON'
                     av.b_setMoney(av.maxMoney)
-                    av.b_setBankMoney(av.maxBankMoney)
                     bboard.post(postName, 1)
                 else:
                     state = 'OFF'
@@ -3414,9 +3394,7 @@ class ToontownMagicWordManagerAI(MagicWordManagerAI.MagicWordManagerAI):
                 from toontown.parties.PartyEditorGrid import PartyEditorGrid
 
                 # Make the avatar rich.
-                av.b_setMaxBankMoney(5000)
                 av.b_setMoney(av.maxMoney)
-                av.b_setBankMoney(av.maxBankMoney)
 
                 gridEditor = PartyEditorGrid(None)
 

@@ -51,7 +51,7 @@ class DistributedNPCPartyPersonAI(DistributedNPCToonBaseAI):
             self.d_setMovie(avId, flag)
             # Immediately send the clear movie - we are done with this Toon
             self.sendClearMovie(None)
-        elif av.getTotalMoney() < PartyGlobals.MinimumPartyCost:
+        elif av.getMoney() < PartyGlobals.MinimumPartyCost:
             flag = NPCToons.PARTY_MOVIE_MINCOST
             self.d_setMovie(avId, flag)
             # Immediately send the clear movie - we are done with this Toon

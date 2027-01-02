@@ -482,7 +482,7 @@ class PetshopGUI(DirectObject):
             self.moneyDisplay = DirectLabel(
                 parent = self,
                 relief = None,
-                text = str(base.localAvatar.getTotalMoney()),
+                text = str(base.localAvatar.getMoney()),
                 text_scale = 0.075,
                 text_fg = (0.95, 0.95, 0, 1),
                 text_shadow = (0, 0, 0, 1),
@@ -491,7 +491,6 @@ class PetshopGUI(DirectObject):
                 )
 
             self.accept(localAvatar.uniqueName("moneyChange"), self.__moneyChange)
-            self.accept(localAvatar.uniqueName("bankMoneyChange"), self.__moneyChange)
 
             # Init buttons
             okImageList = (model.find('**/CheckButtonUp'),
@@ -531,13 +530,12 @@ class PetshopGUI(DirectObject):
 
         def destroy(self):
             self.ignore(localAvatar.uniqueName("moneyChange"))
-            self.ignore(localAvatar.uniqueName("bankMoneyChange"))
 
             self.petModel.delete()
             DirectFrame.destroy(self)
 
         def __moneyChange(self, money):
-            self.moneyDisplay['text'] = str(base.localAvatar.getTotalMoney())
+            self.moneyDisplay['text'] = str(base.localAvatar.getMoney())
 
     class ReturnPetDlg(DirectFrame):
         notify = DirectNotifyGlobal.directNotify.newCategory("PetshopGUI.ReturnPetDlg")
@@ -707,7 +705,7 @@ class PetshopGUI(DirectObject):
             self.moneyDisplay = DirectLabel(
                 parent = self,
                 relief = None,
-                text = str(base.localAvatar.getTotalMoney()),
+                text = str(base.localAvatar.getMoney()),
                 text_scale = 0.10,
                 text_fg = (0.95, 0.95, 0, 1),
                 text_shadow = (0, 0, 0, 1),
@@ -716,7 +714,6 @@ class PetshopGUI(DirectObject):
                 )
 
             self.accept(localAvatar.uniqueName("moneyChange"), self.__moneyChange)
-            self.accept(localAvatar.uniqueName("bankMoneyChange"), self.__moneyChange)
 
             self.petView = self.attachNewNode('petView')
             self.petView.setPos(-0.05, 0, 1.15)
@@ -779,7 +776,6 @@ class PetshopGUI(DirectObject):
 
         def destroy(self):
             self.ignore(localAvatar.uniqueName("moneyChange"))
-            self.ignore(localAvatar.uniqueName("bankMoneyChange"))
 
             self.petModel.delete()
             DirectFrame.destroy(self)
@@ -826,13 +822,13 @@ class PetshopGUI(DirectObject):
                 text_scale = TTLocalizer.PGUIdescLabel,
                 )
 
-            if self.petCost[self.curPet] > base.localAvatar.getTotalMoney():
+            if self.petCost[self.curPet] > base.localAvatar.getMoney():
                 self.okButton['state'] = DGG.DISABLED
             else:
                 self.okButton['state'] = DGG.NORMAL
 
         def __moneyChange(self, money):
-            self.moneyDisplay['text'] = str(base.localAvatar.getTotalMoney())
+            self.moneyDisplay['text'] = str(base.localAvatar.getMoney())
 
 
     def __init__(self, eventDict, petSeeds):

@@ -191,7 +191,7 @@ class PurchaseGiftRequest(AsyncRequest):
         rAv = self.neededObjects[self.receiverId]
         price = self.item.getPrice(self.catalogType)
         self.cost = price
-        if price > sAv.getTotalMoney():
+        if price > sAv.getMoney():
             self.air.writeServerEvent('suspicious', sAv.doId, 'purchaseItem %s not enough money' % (self.item))
             self.notify.warning("Avatar %s attempted to purchase %s, not enough money." % (sAv.doId, self.item))
             return ToontownGlobals.P_NotEnoughMoney

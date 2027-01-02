@@ -423,8 +423,6 @@ class DistributedHouseAI(DistributedObjectAI.DistributedObjectAI):
 
         # Make sure that we only have one of a couple of special
         # items.
-        if item.getFlags() & CatalogFurnitureItem.FLBank:
-            self.removeOldItem(CatalogFurnitureItem.FLBank)
         if item.getFlags() & CatalogFurnitureItem.FLCloset:
             self.removeOldItem(CatalogFurnitureItem.FLCloset)
 

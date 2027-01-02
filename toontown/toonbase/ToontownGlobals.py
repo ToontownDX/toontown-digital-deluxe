@@ -1563,8 +1563,8 @@ DefaultWantNewsPageSetting = 1
 gmMagicWordList = [
     "restock",  "restockUber",  "autoRestock",
     "resistanceRestock", "restockSummons",
-    "uberDrop", "rich", "maxBankMoney",
-    "toonUp", "rod", "cogPageFull", "pinkSlips",
+    "uberDrop", "rich", "toonUp",
+    "rod", "cogPageFull", "pinkSlips",
     "Tickets",  "newSummons", "who",  "who all"
  ]
 

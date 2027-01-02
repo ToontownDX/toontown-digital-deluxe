@@ -1,6 +1,5 @@
 from direct.distributed import DistributedObjectAI
 from . import DistributedFurnitureItemAI
-from . import DistributedBankAI
 from . import DistributedClosetAI
 from . import DistributedPhoneAI
 from toontown.catalog import CatalogFurnitureItem, CatalogItem, CatalogSurfaceItem, CatalogWindowItem
@@ -610,9 +609,7 @@ class DistributedFurnitureManagerAI(DistributedObjectAI.DistributedObjectAI):
         # Choose the appropriate kind of object to create.  Usually it
         # is just a DistributedFurnitureItemAI, but sometimes we have
         # to be more specific.
-        if item.getFlags() & CatalogFurnitureItem.FLBank:
-            cl = DistributedBankAI.DistributedBankAI
-        elif item.getFlags() & CatalogFurnitureItem.FLCloset:
+        if item.getFlags() & CatalogFurnitureItem.FLCloset:
             cl = DistributedClosetAI.DistributedClosetAI
         elif item.getFlags() & CatalogFurnitureItem.FLPhone:
             cl = DistributedPhoneAI.DistributedPhoneAI

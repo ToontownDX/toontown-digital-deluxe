@@ -910,14 +910,14 @@ class PartyPlanner(DirectFrame,FSM):
         self.elementDescription = page.attachNewNode(self.elementDescriptionNode)
         self.elementDescription.setScale(TTLocalizer.PPDescriptionScale)
         self.elementDescription.setPos(self.gui.find("**/step_05_activityDescription_text_locator").getPos() + Point3(0.0, 0.0, 0.04))
-        self.totalMoney = base.localAvatar.getTotalMoney()
+        self.money = base.localAvatar.getMoney()
 
         # how many jellybeans the toon has in their bank indicator
         catalogGui = loader.loadModel('phase_5.5/models/gui/catalog_gui')
         self.beanBank = DirectLabel(
             parent = page,
             relief = None,
-            text = str(self.totalMoney),
+            text = str(self.money),
             text_align = TextNode.ARight,
             text_scale = 0.075,
             text_fg = (0.95, 0.95, 0, 1),
@@ -934,7 +934,6 @@ class PartyPlanner(DirectFrame,FSM):
         del catalogGui
 
         self.accept(localAvatar.uniqueName("moneyChange"), self.__moneyChange)
-        self.accept(localAvatar.uniqueName("bankMoneyChange"), self.__moneyChange)
 
         self.partyEditor = PartyEditor(self, page)
         self.partyEditor.request("Hidden")
@@ -1094,7 +1093,6 @@ class PartyPlanner(DirectFrame,FSM):
     def close(self):
         self.ignore("addPartyResponseReceived")
         self.ignore(localAvatar.uniqueName("moneyChange"))
-        self.ignore(localAvatar.uniqueName("bankMoneyChange"))
         self.timeInputHourUpButton.destroy()
         self.timeInputHourDownButton.destroy()
         self.timeInputMinuteUpButton.destroy()
@@ -1256,7 +1254,7 @@ class PartyPlanner(DirectFrame,FSM):
 
     def __moneyChange(self, newMoney):
         """Properly handle the ~rich magic word."""
-        if hasattr(self,'totalMoney'):
-            self.totalMoney = base.localAvatar.getTotalMoney()
+        if hasattr(self,'money'):
+            self.money = base.localAvatar.getMoney()
         if hasattr(self, 'beanBank'):
-            self.beanBank['text'] = str(int(self.totalMoney))
+            self.beanBank['text'] = str(int(self.money))

@@ -213,7 +213,7 @@ class CatalogManagerAI(DistributedObjectAI.DistributedObjectAI):
             return ToontownGlobals.P_NotInCatalog
 
         price = item.getPrice(catalogType)
-        if price > avatar.getTotalMoney():
+        if price > avatar.getMoney():
             self.air.writeServerEvent('suspicious', avatar.doId, 'purchaseItem %s not enough money' % (item))
             self.notify.warning("Avatar %s attempted to purchase %s, not enough money." % (avatar.doId, item))
             return ToontownGlobals.P_NotEnoughMoney
@@ -238,17 +238,11 @@ class CatalogManagerAI(DistributedObjectAI.DistributedObjectAI):
         return retcode
 
     def deductMoney(self, avatar, price, item):
-
-            bankPrice = min(avatar.getBankMoney(), price)
-            walletPrice = price - bankPrice
-
-            avatar.b_setBankMoney(avatar.getBankMoney() - bankPrice)
-            avatar.b_setMoney(avatar.getMoney() - walletPrice)
-
-            self.air.writeServerEvent(
-                'catalog-purchase', avatar.doId, "%s|%s" %
-                (price, item))
-            #pdb.set_trace()
+        avatar.b_setMoney(avatar.getMoney() - price)
+        self.air.writeServerEvent(
+            'catalog-purchase', avatar.doId, "%s|%s" %
+                                             (price, item)
+        )
 
     def refundMoney(self, avatarId, refund):
             avatar = self.air.doId2do.get(avatarId)
@@ -299,7 +293,7 @@ class CatalogManagerAI(DistributedObjectAI.DistributedObjectAI):
             return 0
 
         price = item.getPrice(catalogType)
-        if price > avatar.getTotalMoney():
+        if price > avatar.getMoney():
             self.air.writeServerEvent('suspicious', avatar.doId, 'purchaseItem %s not enough money' % (item))
             self.notify.warning("Avatar %s attempted to purchase %s, not enough money." % (avatar.doId, item))
             retcode = ToontownGlobals.P_NotEnoughMoney

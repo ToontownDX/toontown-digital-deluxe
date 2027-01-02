@@ -340,8 +340,7 @@ class PlantingGUI(DirectFrame):
         self.beanBank = DirectLabel(
             self, relief = None,
             image = guiItems.find('**/bean_bank'),
-            text = str(base.localAvatar.getMoney() +
-                       base.localAvatar.getBankMoney()),
+            text = str(base.localAvatar.getMoney()),
             text_align = TextNode.ARight,
             text_scale = 0.11,
             text_fg = (0.95, 0.95, 0, 1),
@@ -388,8 +387,7 @@ class PlantingGUI(DirectFrame):
         for box in self.boxList:
             box.setSelectedIndex(0)
 
-        self.beanBank['text'] = str (base.localAvatar.getMoney() +
-                                     base.localAvatar.getBankMoney())
+        self.beanBank['text'] = str (base.localAvatar.getMoney())
         self.matchBoxesToAvailableMoney()
 
         if PICKER_ALWAYS_UP:
@@ -666,9 +664,7 @@ class PlantingGUI(DirectFrame):
 
         #update the money count
         cost = len ( self.getRecipeStr() )
-        newMoney = base.localAvatar.getMoney() + \
-                   base.localAvatar.getBankMoney() - \
-                   cost
+        newMoney = base.localAvatar.getMoney() - cost
         self.beanBank['text'] = str(newMoney)
 
         self.matchBoxesToAvailableMoney()

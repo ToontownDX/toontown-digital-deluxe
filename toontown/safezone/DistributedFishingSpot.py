@@ -866,10 +866,10 @@ class DistributedFishingSpot(DistributedObject.DistributedObject):
             parent = self.castGui,
             relief = None,
             text = str(self.av.getMoney()),
-            text_scale = 0.16,
+            text_scale = 0.1,
             text_fg = (0.95, 0.95, 0, 1),
             text_font = ToontownGlobals.getSignFont(),
-            pos = (-1.12, 0, -1.3),
+            pos = (-1.11, 0, -1.265),
             )
         self.bucket = DirectLabel(
             parent = self.castGui,

@@ -305,7 +305,7 @@ class DistributedPartyManagerAI(DistributedObjectAI):
                     return (False,"Decoration %s used too many times." % id)
 
         # Can I afford this party, really?
-        if costOfParty > host.getTotalMoney():
+        if costOfParty > host.getMoney():
             return (False,"Party too expensive, cost = %d"%costOfParty)
 
         # Can't have parties that have 0 empty grid squares.
@@ -399,7 +399,7 @@ class DistributedPartyManagerAI(DistributedObjectAI):
             host = simbase.air.doId2do.get(hostId)
             self.air.writeServerEvent("party_buy", hostId,"%d" % costOfParty)
             if host :
-                host.takeMoney(costOfParty, bUseBank = True)
+                host.takeMoney(costOfParty)
             else:
                 #  Woah, did he just get a free party?  Someone
                 # bought a party, and while the uberdog was putting it in the
@@ -1137,17 +1137,17 @@ class DistributedPartyManagerAI(DistributedObjectAI):
         else:
             DistributedPartyManagerAI.notify.debug("__exitParty can't find zone for %d" % avId)
 
-        totalMoney = -1
+        money = -1
         # stop the healing
         if avId in self.air.doId2do:
             # Find the avatar
             av = self.air.doId2do[avId]
             # Stop healing them
             av.stopToonUp()
-            totalMoney = av.getTotalMoney()
+            money = av.getMoney()
 
         if not isPlanning:
-            self.air.writeServerEvent("party_exit", partyId,"%d|%d" % (avId, totalMoney))
+            self.air.writeServerEvent("party_exit", partyId,"%d|%d" % (avId, money))
 
     def freeZoneIdFromPlannedParty(self, hostId, zoneId):
         """ Free a zone that was allocated for the planning of a party """
@@ -1352,11 +1352,7 @@ class DistributedPartyManagerAI(DistributedObjectAI):
         # the uberdog to respond to AI that buying the party was a success
         ag = RepairAvatars.AvatarGetter(self.air)
         event = 'gotOfflineToon-%s' % toonId
-        ag.getAvatar(toonId, fields=['setName', 'setMaxHp',
-                                               'setMaxMoney',
-                                               'setMaxBankMoney',
-                                     'setMoney',
-                                     'setBankMoney'],
+        ag.getAvatar(toonId, fields=['setName', 'setMaxHp', 'setMaxMoney', 'setMoney'],
                      event = event)
         self.acceptOnce(event, Functor(self.gotOfflineToon, cost = cost, toonId = toonId))
 
@@ -1371,23 +1367,23 @@ class DistributedPartyManagerAI(DistributedObjectAI):
                                       % (toonId, cost))
             return
 
-        totalMoney = toon.getTotalMoney()
-        result = toon.takeMoney(cost, bUseBank = True)
+        money = toon.getMoney()
+        result = toon.takeMoney(cost)
         if result:
-            newTotalMoney = toon.getTotalMoney()
-            self.notify.info("gotOfflineToon - deducting %s from offline toon %s newTotalMoney=%s"
-                             % (cost, toonId,newTotalMoney))
+            newMoney = toon.getMoney()
+            self.notify.info("gotOfflineToon - deducting %s from offline toon %s newMoney=%s"
+                             % (cost, toonId,newMoney))
         else:
-            self.notify.warning("gotOfflineToon - Host %s got away with buying a party he can't afford! totalMoney=%s cost=%s"
-                                % (toonId,totalMoney, cost))
+            self.notify.warning("gotOfflineToon - Host %s got away with buying a party he can't afford! money=%s cost=%s"
+                                % (toonId,money, cost))
             self.air.writeServerEvent('suspicious', toonId,
-                                      "gotOfflineToon - Host %s got away with buying a party he can't afford! totalMoney=%s cost=%s"
-                                      % (toonId,totalMoney, cost))
+                                      "gotOfflineToon - Host %s got away with buying a party he can't afford! money=%s cost=%s"
+                                      % (toonId,money, cost))
 
 
         # takeMoney is doing a b_setMoney, so that gets written into the otp database
         # db = DatabaseObject.DatabaseObject(self.air, toon.doId)
-        # db.storeObject(toon, ["setMoney", "setBankMoney"])
+        # db.storeObject(toon, ["setMoney"])
 
         # prevent mem leak
         # as far as I can tell we don't need this, ~aigarbage reports 0 cycles

@@ -467,8 +467,7 @@ class CatalogItemPanel(DirectFrame):
             auxText = TTLocalizer.DaysToGo % self['item'].getDaysToGo(base.localAvatar)
             self.buyButton['state'] = DGG.DISABLED
         elif ( self['item'].getPrice(self['type']) <=
-              (base.localAvatar.getMoney() +
-               base.localAvatar.getBankMoney()) ):
+               base.localAvatar.getMoney() ):
             self.buyButton['state'] = DGG.NORMAL
             self.buyButton.show()
         # else ghosted buy button
@@ -632,8 +631,7 @@ class CatalogItemPanel(DirectFrame):
                     return
                 #if can you afford it activate the gift button
                 elif ( self['item'].getPrice(self['type']) <=
-                      (base.localAvatar.getMoney() +
-                       base.localAvatar.getBankMoney()) ):
+                       base.localAvatar.getMoney() ):
                     self.giftButton['state'] = DGG.NORMAL
                     self.giftButton.show()
 

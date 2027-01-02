@@ -3887,7 +3887,7 @@ QuestDict = {
 
     # The Countess can't concentrate on counting her sheep with all
     # these Cogs around. Clean up a bit and she'll reward you handsomely.
-    # Reward: MaxMoneyReward 705 - 150 jellybeans
+    # Reward: MaxMoneyReward 705 - 6000 jellybeans
     6241 : ( DL_TIER, Start, (VisitQuest,), Any, 9219, NA, 6242, TTLocalizer.QuestDialogDict[6241]),
     6242 : ( DL_TIER, Start, (CogQuest, ToontownGlobals.DonaldsDreamland, 25, 'nc'), 9219, Same, 705, NA, TTLocalizer.QuestDialogDict[6242]),
 
@@ -5932,14 +5932,14 @@ RewardDict = {
     623 : (MoneyReward, 2500),
 
     # These are absolute values
-    700 : (MaxMoneyReward, 50),
-    701 : (MaxMoneyReward, 60),
-    702 : (MaxMoneyReward, 80),
-    703 : (MaxMoneyReward, 100),
-    704 : (MaxMoneyReward, 120),
-    705 : (MaxMoneyReward, 150),
-    706 : (MaxMoneyReward, 200),
-    707 : (MaxMoneyReward, 250),
+    700 : (MaxMoneyReward, 2000),
+    701 : (MaxMoneyReward, 2400),
+    702 : (MaxMoneyReward, 3200),
+    703 : (MaxMoneyReward, 4000),
+    704 : (MaxMoneyReward, 4800),
+    705 : (MaxMoneyReward, 6000),
+    706 : (MaxMoneyReward, 8000),
+    707 : (MaxMoneyReward, 10000),
 
     801 : (TrackProgressReward, None, 1),
     802 : (TrackProgressReward, None, 2),

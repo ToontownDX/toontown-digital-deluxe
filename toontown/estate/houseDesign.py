@@ -2417,9 +2417,7 @@ class ObjectManager(NodePath, DirectObject):
     def warnNonDeletableItem(self, item):
         message = TTLocalizer.HDNonDeletableItem
         if not item.isDeletable():
-            if item.getFlags() & CatalogFurnitureItem.FLBank:
-                message = TTLocalizer.HDNonDeletableBank
-            elif item.getFlags() & CatalogFurnitureItem.FLCloset:
+            if item.getFlags() & CatalogFurnitureItem.FLCloset:
                 message = TTLocalizer.HDNonDeletableCloset
             elif item.getFlags() & CatalogFurnitureItem.FLPhone:
                 message = TTLocalizer.HDNonDeletablePhone

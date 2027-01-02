@@ -68,10 +68,10 @@ class PurchaseBase(StateData.StateData):
             relief = None,
             pos = (-1.15, 0.0, 0.16),
             text = str(self.toon.getMoney()),
-            text_scale = 0.2,
+            text_scale = 1.4,
             text_fg = (0.95, 0.95, 0, 1),
             text_shadow = (0, 0, 0, 1),
-            text_pos = (0, -0.1, 0),
+            text_pos = (0, -0.075, 0),
             image = self.jarImage,
             text_font = ToontownGlobals.getSignFont(),
             )

@@ -15,7 +15,7 @@ from toontown.tutorial import TutorialManagerAI
 from toontown.catalog import CatalogManagerAI
 from . import WelcomeValleyManagerAI
 from toontown.building import DistributedTrophyMgrAI
-from toontown.estate import DistributedBankMgrAI, EstateManagerAI
+from toontown.estate import EstateManagerAI
 from toontown.hood import BRHoodDataAI, BossbotHQDataAI, CSHoodDataAI, CashbotHQDataAI, DDHoodDataAI, DGHoodDataAI, DLHoodDataAI, GSHoodDataAI, GZHoodDataAI, LawbotHQDataAI, MMHoodDataAI, OZHoodDataAI, TTHoodDataAI, ZoneUtil
 from toontown.quest import QuestManagerAI
 from toontown.fishing import DistributedFishingPondAI, FishManagerAI
@@ -373,10 +373,6 @@ class ToontownAIRepository(AIDistrict):
         # managers.
         self.trophyMgr = DistributedTrophyMgrAI.DistributedTrophyMgrAI(self)
         self.trophyMgr.generateWithRequired(OTPGlobals.UberZone)
-
-        # The bank manager handles banking transactions
-        self.bankMgr = DistributedBankMgrAI.DistributedBankMgrAI(self)
-        self.bankMgr.generateWithRequired(OTPGlobals.UberZone)
 
         # The Friend Manager
         #self.friendManager = FriendManagerAI.FriendManagerAI(self)
